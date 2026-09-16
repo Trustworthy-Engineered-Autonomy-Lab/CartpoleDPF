@@ -1,0 +1,44 @@
+Sat Aug 15 10:46:46 PM EDT 2026
+c0602a-s18.ufhpc
+/blue/iruchkin/vsaravanan/new_project/cartpole
+Device : cuda
+Proposer: enabled
+Split         : splits/split_cartpole_left.json
+Train batches : 500   Test batches: 125
+Test files    : 800 file(s) — e.g. /blue/iruchkin/vsaravanan/new_project/cartpole/trajectory_data_cartpole_left/traj_a0.2500_d0.0125_ep152.npz
+Parameters    : 1,098,761
+
+─── Stage 3: End-to-end MLE training ───────────────────────────────
+  epoch   0 ▼  train=10.2238 (1.3254 m)  val=10.4006 (1.3603 m)  [28s]  patience 0/20
+  epoch   1 ▼  train=10.0904 (1.3190 m)  val=10.2732 (1.3499 m)  [52s]  patience 0/20
+  epoch   2    train=10.1686 (1.3303 m)  val=10.4824 (1.3565 m)  [77s]  patience 1/20
+  epoch   3 ▼  train=10.2726 (1.3357 m)  val=9.8656 (1.3010 m)  [102s]  patience 0/20
+  epoch   4    train=9.8603 (1.3097 m)  val=10.1126 (1.3340 m)  [127s]  patience 1/20
+  epoch   5    train=10.0589 (1.3217 m)  val=10.1432 (1.3278 m)  [151s]  patience 2/20
+  epoch   6    train=10.1043 (1.3217 m)  val=10.3063 (1.3426 m)  [176s]  patience 3/20
+  epoch   7    train=10.1582 (1.3309 m)  val=10.2882 (1.3359 m)  [202s]  patience 4/20
+  epoch   8 ▼  train=10.2200 (1.3368 m)  val=9.5812 (1.2914 m)  [226s]  patience 0/20
+  epoch   9    train=10.1575 (1.3297 m)  val=10.2503 (1.3425 m)  [251s]  patience 1/20
+  epoch  10    train=10.2898 (1.3431 m)  val=10.2780 (1.3310 m)  [276s]  patience 2/20
+  epoch  11    train=10.0861 (1.3283 m)  val=10.3817 (1.3506 m)  [301s]  patience 3/20
+  epoch  12    train=10.1515 (1.3345 m)  val=10.1768 (1.3433 m)  [326s]  patience 4/20
+  epoch  13    train=10.0468 (1.3274 m)  val=9.8475 (1.3165 m)  [351s]  patience 5/20
+  epoch  14    train=10.0654 (1.3269 m)  val=10.0255 (1.3180 m)  [376s]  patience 6/20
+  epoch  15    train=10.0523 (1.3280 m)  val=10.4396 (1.3565 m)  [400s]  patience 7/20
+  epoch  16    train=10.0512 (1.3292 m)  val=9.9605 (1.3176 m)  [425s]  patience 8/20
+  epoch  17    train=10.1602 (1.3338 m)  val=10.5308 (1.3684 m)  [450s]  patience 9/20
+  epoch  18    train=9.9234 (1.3237 m)  val=10.5199 (1.3651 m)  [474s]  patience 10/20
+  epoch  19    train=10.1110 (1.3319 m)  val=10.1390 (1.3328 m)  [498s]  patience 11/20
+  epoch  20    train=10.0669 (1.3330 m)  val=10.0481 (1.3300 m)  [522s]  patience 12/20
+  epoch  21    train=10.1874 (1.3385 m)  val=10.3561 (1.3501 m)  [546s]  patience 13/20
+  epoch  22    train=10.1711 (1.3391 m)  val=10.1174 (1.3386 m)  [570s]  patience 14/20
+  epoch  23    train=10.2235 (1.3438 m)  val=10.1684 (1.3407 m)  [594s]  patience 15/20
+  epoch  24    train=10.1037 (1.3326 m)  val=10.3340 (1.3591 m)  [618s]  patience 16/20
+  epoch  25    train=10.1474 (1.3310 m)  val=10.6580 (1.3747 m)  [642s]  patience 17/20
+  epoch  26    train=10.1742 (1.3370 m)  val=10.5721 (1.3713 m)  [666s]  patience 18/20
+  epoch  27    train=10.1786 (1.3377 m)  val=10.5875 (1.3551 m)  [691s]  patience 19/20
+  epoch  28    train=10.0825 (1.3283 m)  val=10.3741 (1.3526 m)  [715s]  patience 20/20
+  → Early stopping.
+
+Done.  Best model → output/checkpoints/best_model_left.pt
+Sat Aug 15 10:59:56 PM EDT 2026

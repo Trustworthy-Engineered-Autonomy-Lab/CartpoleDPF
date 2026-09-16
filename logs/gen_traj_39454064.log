@@ -1,0 +1,8 @@
+Sat Aug 15 03:41:45 PM EDT 2026
+c0706a-s19.ufhpc
+/blue/iruchkin/vsaravanan/new_project/cartpole
+Traceback (most recent call last):
+  File "/blue/iruchkin/vsaravanan/new_project/cartpole/generate_trajectories.py", line 8, in <module>
+    from stable_baselines3 import PPO
+ModuleNotFoundError: No module named 'stable_baselines3'
+Sat Aug 15 03:41:50 PM EDT 2026

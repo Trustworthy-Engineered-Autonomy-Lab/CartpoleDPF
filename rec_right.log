@@ -1,0 +1,33 @@
+nohup: ignoring input
+Device : cuda
+Proposer: enabled
+Split         : splits/split_cartpole_right.json
+Train batches : 500   Test batches: 125
+Test files    : 800 file(s) — e.g. /blue/iruchkin/vsaravanan/new_project/cartpole/trajectory_data_cartpole_right/traj_a0.2500_d0.0125_ep152.npz
+Parameters    : 2,110,042
+
+─── Stage 3: End-to-end MLE training ───────────────────────────────
+Traceback (most recent call last):
+  File "/blue/iruchkin/vsaravanan/.conda/envs/base_env/lib/python3.11/site-packages/torch/serialization.py", line 850, in save
+    _save(
+  File "/blue/iruchkin/vsaravanan/.conda/envs/base_env/lib/python3.11/site-packages/torch/serialization.py", line 1114, in _save
+    zip_file.write_record(name, storage, num_bytes)
+RuntimeError: [enforce fail at inline_container.cc:778] . PytorchStreamWriter failed writing file data/28: file write failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/blue/iruchkin/vsaravanan/new_project/cartpole/train.py", line 431, in <module>
+    main()
+  File "/blue/iruchkin/vsaravanan/new_project/cartpole/train.py", line 421, in main
+    h = train_e2e(dpf, train_loader, test_loader, cfg, device, ckpt_dir, log_dir,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/blue/iruchkin/vsaravanan/new_project/cartpole/train.py", line 230, in train_e2e
+    save_checkpoint(
+  File "/blue/iruchkin/vsaravanan/new_project/cartpole/train.py", line 84, in save_checkpoint
+    torch.save(state, path)
+  File "/blue/iruchkin/vsaravanan/.conda/envs/base_env/lib/python3.11/site-packages/torch/serialization.py", line 849, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/blue/iruchkin/vsaravanan/.conda/envs/base_env/lib/python3.11/site-packages/torch/serialization.py", line 690, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:603] . unexpected pos 305408 vs 305312

@@ -1,0 +1,35 @@
+model:
+  encoding_dim: 128
+  dropout: 0.1                # was 0.3; higher dropout fights encoder memorization
+  min_obs_likelihood: 0.004
+  use_proposer: true
+  propose_ratio: 0.1
+
+filter:
+  num_particles: 200
+  process_noise_x: 0.5
+  process_noise_theta: 0.5
+  process_noise_v: 0.2
+  process_noise_w: 0.2
+  sigma_x: 0.3
+  sigma_theta: 0.15
+
+data:
+  train_ratio: 0.8
+  seq_len: 20
+  batch_size: 32
+  num_workers: 4
+
+training:
+  pretrain_lr: 1.0e-3
+  pretrain_measurement_patience: 10
+  pretrain_measurement_epochs: 50
+  # end-to-end
+  learning_rate: 1.0e-3      
+  weight_decay: 1.0e-5        # was 1e-5; stronger L2 regularization on encoder
+  num_epochs: 200
+  patience: 20
+
+output:
+  checkpoint_dir: output/checkpoints
+  log_dir: output/logs
