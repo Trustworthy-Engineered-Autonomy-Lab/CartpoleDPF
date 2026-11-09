@@ -48,6 +48,8 @@ import math
 from models.encoder import ObservationEncoder
 from models.likelihood import LikelihoodEstimator
 from models.proposer import ParticleProposer
+from models.decoder import ObservationDecoder
+
 
 # ── MountainCarContinuous-v0 physical constants ────────────────────────────
 GRAVITY     = 9.8
@@ -94,8 +96,49 @@ class DifferentiableParticleFilter(nn.Module):
         self.process_noise_theta = float(process_noise_theta)
         self.process_noise_w   = float(process_noise_w)
 
+        # Optional coverage-corrected likelihood or OOD gating (inference
+        # only).  Kept in a plain list so it is NOT registered as a
+        # submodule / in state_dict.
+        self._coverage: list = []
+        self.use_correction = False
+        self.use_gating = False
 
+    def set_coverage(self, coverage, enabled: bool = True) -> None:
+        """Attach a fitted CoverageModel (or None) and toggle the correction."""
+        self._coverage = [coverage] if coverage is not None else []
+        self.use_correction = bool(enabled) and coverage is not None
 
+    def _gating_active(self) -> bool:
+        """
+        OOD gating (eval mode only; takes precedence over the correction).
+        Uses the attached CoverageModel's hard HDR labels:
+          * ID image    -> the learned likelihood is used for every particle
+          * OOD image   -> the proposer is switched off for that step; its
+                           particle slots are filled with motion-updated
+                           resampled particles (init_particles_reset at t = 0),
+                           and every OOD-state particle gets the mean
+                           likelihood of the ID particles of the same filter,
+                           so it is neither favoured nor penalised
+        """
+        return self.use_gating and bool(self._coverage) and not self.training
+
+    def _gate_likelihoods(self, encoding: torch.Tensor, particles: torch.Tensor,
+                          liks: torch.Tensor) -> torch.Tensor:
+        """
+        On OOD images, replace the likelihood of OOD-state particles by the mean
+        over the ID particles; on ID images, keep the learned likelihood.
+        """
+        img_ood = self._coverage[0].image_out_of_hdr(encoding)            # (B,)
+        if not bool(img_ood.any()):
+            return liks
+        ood = self._coverage[0].state_out_of_hdr(particles[:, :, 0], particles[:, :, 2])
+        ood = ood & img_ood[:, None]
+        id_w = (~ood).to(liks)
+        n_id = id_w.sum(1, keepdim=True)
+        mean_id = (liks * id_w).sum(1, keepdim=True) / n_id.clamp_min(1.0)
+        # no ID particle at all: every particle gets the same value
+        fill = torch.where(n_id > 0, mean_id, liks.mean(1, keepdim=True))
+        return torch.where(ood, fill.expand_as(liks), liks)
 
     # ── public helpers ─────────────────────────────────────────────────────
 
@@ -171,20 +214,38 @@ class DifferentiableParticleFilter(nn.Module):
 
         Internally maps to the per-particle LikelihoodEstimator interface by
         flattening the N dimension, calling the network, then reshaping back.
-        Velocity is dropped — likelihood is position-only.
+        Velocities are dropped — the likelihood only sees the pose (x, θ).
+        If a CoverageModel is attached and enabled (eval mode only), the
+        coverage-corrected likelihood is returned instead; with use_gating,
+        on OOD images, OOD-state particles get the mean likelihood of the ID
+        particles (on ID images the learned likelihood is kept).
         """
         B, N, _ = particles.shape
         E       = encoding.shape[-1]
 
-        obs = particles[:, :, (0,2)].reshape(B * N, 2)
-        sintheta = torch.sin(obs[:,1])
-        costheta = torch.cos(obs[:,1])
-        obs_cartesian = torch.stack([obs[:,0], sintheta, costheta], dim=-1)
         enc_flat = encoding.unsqueeze(1).expand(-1, N, -1).reshape(B * N, E)
+        liks = self.likelihood_xtheta(
+            enc_flat, particles[:, :, 0].reshape(-1), particles[:, :, 2].reshape(-1)
+        ).reshape(B, N)
 
-        liks = self.likelihood(enc_flat, obs_cartesian)   # (B*N, 1)
-        #liks = self.likelihood(enc_flat, obs)
-        return liks.reshape(B, N)
+        if self._gating_active():
+            liks = self._gate_likelihoods(encoding, particles, liks)
+        elif self.use_correction and self._coverage and not self.training:
+            liks = self._coverage[0].correct(
+                encoding, particles[:, :, 0], particles[:, :, 2], liks,
+                self.likelihood_xtheta,
+            )
+        return liks
+
+    def likelihood_xtheta(
+        self,
+        enc_flat: torch.Tensor,   # (K, E)
+        x:        torch.Tensor,   # (K,)
+        theta:    torch.Tensor,   # (K,)
+    ) -> torch.Tensor:            # (K, 1)
+        """Learned likelihood at poses (x, θ); θ is fed as (sin θ, cos θ)."""
+        obs_cartesian = torch.stack([x, torch.sin(theta), torch.cos(theta)], dim=-1)
+        return self.likelihood(enc_flat, obs_cartesian)
 
     # ── particle proposer ─────────────────────────────────────────────────
 
@@ -262,11 +323,21 @@ class DifferentiableParticleFilter(nn.Module):
             n_prop = 0
             n_std  = num_particles
 
+        # OOD gating: images whose proposals are switched off.  The proposer
+        # for step t+1 reads image t, so the gate uses image t.
+        gate = self._gating_active() and self.use_proposer
+        if gate:
+            with torch.no_grad():
+                img_ood = self._coverage[0].image_out_of_hdr(enc_flat).reshape(B, T)
+
         # initialise particles
         if init_particles is not None:
             particles = init_particles
         elif self.use_proposer:
             particles = self.propose_particles(encodings[:, 0], num_particles)
+            if gate and bool(img_ood[:, 0].any()):
+                reset = self.init_particles_reset(B, num_particles, device)
+                particles = torch.where(img_ood[:, 0, None, None], reset, particles)
         else:
             particles = self.init_particles_reset(B, num_particles, device)
 
@@ -302,6 +373,10 @@ class DifferentiableParticleFilter(nn.Module):
                 else:
                     # propose_ratio == 1: all particles from proposer
                     particles = self.propose_particles(encodings[:, t], num_particles)
+                if gate and bool(img_ood[:, t].any()):
+                    # proposer off on OOD images: motion-updated particles only
+                    motion_only = self.motion_update(particles_r, action_seq[:, t])
+                    particles = torch.where(img_ood[:, t, None, None], motion_only, particles)
             else:
                 particles = self.motion_update(particles_r, action_seq[:, t])
 

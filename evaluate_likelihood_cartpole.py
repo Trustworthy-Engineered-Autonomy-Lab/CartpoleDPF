@@ -73,20 +73,21 @@ sys.path.insert(0, str(_SRC_DIR))
 from models.encoder    import ObservationEncoder
 from models.likelihood import LikelihoodEstimator
 from models.proposer   import ParticleProposer
+from models.decoder    import ObservationDecoder
 from dpf               import DifferentiableParticleFilter
 
 
 # ── fixed hyperparameters (must match training config.yaml) ────────────────
 CFG = dict(
     encoding_dim        = 128,
-    dropout             = 0.2,
+    dropout             = 0.1,
     min_obs_likelihood  = 0.004,
     use_proposer        = True,
     propose_ratio       = 0.1,
-    process_noise_x     = 0.5,
-    process_noise_v     = 0.2,
-    process_noise_theta = 0.5,
-    process_noise_w     = 0.2,
+    process_noise_x     = 0.05,
+    process_noise_v     = 0.05,
+    process_noise_theta = 0.05,
+    process_noise_w     = 0.05,
 )
 
 
@@ -104,8 +105,10 @@ def build_dpf() -> DifferentiableParticleFilter:
                                      min_obs_likelihood=CFG["min_obs_likelihood"])
     proposer   = ParticleProposer(encoding_dim=CFG["encoding_dim"],
                                   dropout=CFG["dropout"])
+    decoder    = ObservationDecoder(encoding_dim=CFG["encoding_dim"])
     return DifferentiableParticleFilter(
         encoder             = encoder,
+        decoder             = decoder,
         likelihood          = likelihood,
         proposer            = proposer,
         use_proposer        = CFG["use_proposer"],

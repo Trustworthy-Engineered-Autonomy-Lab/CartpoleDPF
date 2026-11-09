@@ -33,22 +33,39 @@ class LikelihoodEstimator(nn.Module):
         self.min_obs_likelihood = min_obs_likelihood
 
         # input: encoding (encoding_dim) + position + sintheta + costheta = encoding_dim + 3
-        self.net = nn.Sequential(
-            nn.Linear(encoding_dim + 3, 128),
+
+        # image branch: predict (x̂, sinθ̂, cosθ̂) from the encoding
+        self.encoding_head = nn.Sequential(
+            nn.Linear(encoding_dim, 64), 
             nn.ReLU(inplace=True),
-            nn.Linear(128, 128),
+            nn.Linear(64, 32),
             nn.ReLU(inplace=True),
-            nn.Linear(128, 16),
-            nn.ReLU(inplace=True),
-            nn.Linear(16, 1),
-            nn.Sigmoid(),
         )
 
-    def forward(
-        self,
-        encoding: torch.Tensor,      # (B, encoding_dim)
-        particle_pos: torch.Tensor,  # (B, 3)
-    ) -> torch.Tensor:               # (B, 1) in [min_obs_likelihood, 1]
-        x = torch.cat([encoding, particle_pos], dim=-1)
-        raw = self.net(x)
-        return raw * (1.0 - self.min_obs_likelihood) + self.min_obs_likelihood
+        self.pos_head = nn.Sequential(
+            nn.Linear(1, 16),
+            nn.ReLU(inplace=True),
+        )
+        
+        self.angle_head = nn.Sequential(
+            nn.Linear(2, 16),
+            nn.ReLU(inplace=True),
+        )
+
+        self.compare = nn.Sequential(
+            nn.Linear(64, 32),
+            nn.ReLU(inplace=True),
+            nn.Linear(32, 16),
+            nn.ReLU(inplace=True),
+            nn.Linear(16, 8),
+            nn.ReLU(inplace=True),
+            nn.Linear(8, 1),
+            nn.Sigmoid()
+        )
+
+    def forward(self, encoding, particle_pos):    
+        enc_proc = self.encoding_head(encoding)
+        pos_proc = self.pos_head(particle_pos[:,0:1])
+        angle_proc = self.angle_head(particle_pos[:,1:])
+        raw = self.compare(torch.cat([enc_proc, pos_proc, angle_proc], dim=-1))
+        return raw * (1 - self.min_obs_likelihood) + self.min_obs_likelihood

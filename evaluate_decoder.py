@@ -103,7 +103,7 @@ def load_samples(manifest_path, n_samples, rng):
     """Sample n_samples frames without loading the whole dataset into RAM."""
     with open(manifest_path) as fh:
         manifest = json.load(fh)
-    rel_files = list(manifest.get("train_files", [])) + list(manifest.get("test_files", []))
+    rel_files = list(manifest.get("test_files", []))
     files = [_abs(p) for p in rel_files if os.path.exists(_abs(p))]
 
     # Pass 1: cheaply read only the per-file frame COUNT (no image data loaded).

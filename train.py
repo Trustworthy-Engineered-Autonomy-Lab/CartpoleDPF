@@ -102,7 +102,7 @@ def build_dpf(cfg: dict, use_proposer: bool, device: torch.device) -> Differenti
         ParticleProposer(encoding_dim=m["encoding_dim"], dropout=m["dropout"])
         if use_proposer else None
     )
-    decoder = ObservationDecoder(encoding_dim=128)
+    decoder = ObservationDecoder(encoding_dim=m["encoding_dim"])
     dpf = DifferentiableParticleFilter(
         encoder           = encoder,
         decoder           = decoder,
@@ -301,7 +301,7 @@ def pretrain_le(
             state0 = states[:, 0, (0,2)]        # (B, 2)
             x0 = states[:, 0, 0:1]
             sintheta0 = torch.sin(states[:, 0, 2:3])
-            costheta0 = torch.sin(states[:, 0, 2:3])
+            costheta0 = torch.cos(states[:, 0, 2:3])
             le_input_particle = torch.cat([x0, sintheta0, costheta0], dim=-1)
             obs0 = obs0.unsqueeze(0).expand(B, B, C, H, W).reshape(B*B, C, H, W)
             enc0 = dpf.encoder(obs0)

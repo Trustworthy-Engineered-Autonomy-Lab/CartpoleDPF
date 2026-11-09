@@ -3,3 +3,6 @@ output/
 trajectory_data_cartpole_left/
 trajectory_data_cartpole_right/
 test_results_likelihood_cp/
+trajectory_data_cartpole_left_decoupled_blur/
+trajectory_data_cartpole_right_decoupled_blur/
+

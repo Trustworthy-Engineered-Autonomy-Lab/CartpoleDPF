@@ -1,124 +1,177 @@
-import cartpole_swingup
+"""
+Trajectory generation for the CartPole swing-up DPF dataset — PARALLEL.
 
-import gymnasium as gym
-import numpy as np
+Perturbation = (fixed) contrast + motion-blur, decoupled into independent
+cart-x and pole-theta axes, each swept over a 5×5 grid → 25 combinations.
+
+      dx     = blur_x     * SIGMA_X        (metres)
+      dtheta = blur_theta * SIGMA_THETA    (radians)
+
+Performance notes
+-----------------
+This is a CPU-bound rendering job (pygame software rasterizer + PIL); a GPU
+does not help, and the PPO policy is a tiny MLP kept on CPU on purpose.  The
+speedup here comes from:
+  1. multiprocessing across the 25 conditions over NUM_WORKERS CPUs (~4×);
+  2. skipping redundant renders when an offset is zero (blur_x=0 or blur_theta=0);
+  3. skipping the contrast op when ALPHA == 0 (a no-op).
+Each worker seeds its env per (condition, episode) so output is reproducible
+regardless of scheduling order.
+"""
+
 import os
 import time
+import multiprocessing as mp
+
+import numpy as np
 from PIL import Image, ImageEnhance
-from stable_baselines3 import PPO
 
 
-# ── State-space extents for the two visible DOFs ──────────────────────────────
-X_RANGE     = 4.8       # x_threshold * 2
-THETA_RANGE = 2 * np.pi
+# ── Filter resolution — keep in sync with config.yaml (filter.sigma_*) ────────
+SIGMA_X     = 0.3        # metres   (filter.sigma_x)
+SIGMA_THETA = 0.15       # radians  (filter.sigma_theta)
+
+# ── Fixed contrast (not swept; set >0 to apply) ───────────────────────────────
+ALPHA = 0.0
+
+# ── Run config ────────────────────────────────────────────────────────────────
+NUM_WORKERS  = 4
+NUM_COND     = 5
+NUM_EPISODES = 160
+T            = 250
+H, W         = 84, 84
+DST          = "trajectory_data_cartpole_right_decoupled_blur"
+POLICY_PATH  = "ppo_swingup_right"
+ENV_ID       = "CartPoleSwingUp-v0"
 
 
-# ── Perception: contrast + motion-blur via 3-render averaging ─────────────────
-def get_perturbed_obs_from_render(env, state, alpha, delta):
+# ── Perception: contrast + INDEPENDENT x / theta motion-blur ──────────────────
+def get_perturbed_obs_from_render(env, state, alpha, blur_x, blur_theta):
     """
-    Contrast + motion-blur.  Renders the scene at the true state and at ±delta
-    offsets on the two visible DOFs (cart x and pole theta), applies a contrast
-    enhancement to each, blends center + 0.5·left + 0.5·right (weighted mean),
-    inverts.
+    Contrast + independent cart-x / pole-theta motion blur.
 
-    alpha : contrast strength (factor = 1 + alpha)
-    delta : fractional offset of each visible DOF's range
-    Returns (H, W) float32 in [0, 1].
+    Renders center + ±dx (x only) + ±dtheta (theta only) and blends them as a
+    weighted mean.  Offset renders are skipped when their offset is zero (so a
+    zero-blur condition costs 1 render, not 5), and the contrast op is skipped
+    when alpha == 0.  Returns (H, W) float32 in [0, 1].
     """
     x, x_dot, theta, theta_dot = state
-    factor = 1.0 + float(alpha)
+    factor      = 1.0 + float(alpha)
+    apply_contr = abs(factor - 1.0) > 1e-9
 
     def render_gray(cart_x, pole_theta):
         env.state = np.array([cart_x, x_dot, pole_theta, theta_dot], dtype=np.float64)
         img = Image.fromarray(env.render())
-        return np.asarray(
-            ImageEnhance.Contrast(img).enhance(factor).convert('L'),
-            dtype=np.float32,
-        ) / 255.0
+        if apply_contr:
+            img = ImageEnhance.Contrast(img).enhance(factor)
+        return np.asarray(img.convert('L'), dtype=np.float32) / 255.0
 
-    dx     = delta * X_RANGE
-    dtheta = delta * THETA_RANGE
+    dx     = float(blur_x)     * SIGMA_X
+    dtheta = float(blur_theta) * SIGMA_THETA
 
-    center = render_gray(x,          theta)
-    left   = render_gray(x - dx,     theta - dtheta)
-    right  = render_gray(x + dx,     theta + dtheta)
+    center = render_gray(x, theta)
+    if dx > 0.0:
+        x_left, x_right = render_gray(x - dx, theta), render_gray(x + dx, theta)
+    else:
+        x_left = x_right = center
+    if dtheta > 0.0:
+        th_left, th_right = render_gray(x, theta - dtheta), render_gray(x, theta + dtheta)
+    else:
+        th_left = th_right = center
 
     level   = 0.5
-    blended = (level * left + center + level * right) / (1.0 + 2.0 * level)  # weighted mean
+    blended = (center
+               + level * (x_left + x_right)
+               + level * (th_left + th_right)) / (1.0 + 4.0 * level)
     return 1.0 - blended
 
 
-# ── Load policy ───────────────────────────────────────────────────────────────
-model = PPO.load("ppo_swingup")
+# ── Worker setup: one env + one policy per process, reused across tasks ───────
+_WORKER = {}   # process-global: {"env": dummy_render_env, "model": PPO}
 
-np.random.seed(1)
 
-# ── Environment setup ─────────────────────────────────────────────────────────
-env       = gym.make("CartPoleSwingUp-v0", render_mode="rgb_array").unwrapped
-env_dummy = gym.make("CartPoleSwingUp-v0", render_mode="rgb_array").unwrapped
-env.reset()
-env_dummy.reset()
+def _init_worker():
+    os.environ.setdefault("SDL_VIDEODRIVER", "dummy")   # headless, before pygame init
+    import gymnasium as gym
+    from stable_baselines3 import PPO
+    import cartpole_swingup  # noqa: F401  (registers the env)
 
-T = 250
+    step_env  = gym.make(ENV_ID, render_mode="rgb_array").unwrapped
+    dummy_env = gym.make(ENV_ID, render_mode="rgb_array").unwrapped
+    step_env.reset()
+    dummy_env.reset()
+    _WORKER["step"]  = step_env
+    _WORKER["dummy"] = dummy_env
+    _WORKER["model"] = PPO.load(POLICY_PATH, device="cpu")   # tiny MLP → CPU
 
-# ── Condition grid ────────────────────────────────────────────────────────────
-num_cond = 5
-alphas   = np.linspace(0, 1.0,  num=num_cond)   # contrast
-deltas   = np.linspace(0, 0.05, num=num_cond)   # blur offset (frac of range)
 
-### CHANGE THIS TO INCREASE DATASET SIZE
-### grid is 5×5 = 25 conditions
-### 160 episodes → 4000 trajectories
-num_episodes = 160
+def _generate_condition(task):
+    """Generate all episodes for one (blur_x, blur_theta) condition."""
+    blur_x, blur_theta, seed = task
+    env   = _WORKER["step"]
+    dummy = _WORKER["dummy"]
+    model = _WORKER["model"]
 
-# ── Output config ─────────────────────────────────────────────────────────────
-H, W = 84, 84
-dst  = "trajectory_data_cartpole_righ"
-os.makedirs(dst, exist_ok=True)
+    tag   = f"traj_bx{blur_x:.4f}_bth{blur_theta:.4f}"
+    count = 0
 
-# ── Collection loop ───────────────────────────────────────────────────────────
-total   = 0
-t_start = time.time()
+    for ei in range(NUM_EPISODES):
+        true_obs, _ = env.reset(seed=seed * 100000 + ei)   # reproducible per (cond, ep)
 
-for alpha in alphas:
-    for delta in deltas:
-        tag = f"traj_a{alpha:.4f}_d{delta:.4f}"
+        traj_states, traj_actions, traj_images = [], [], []
+        for t in range(T):
+            obs_im = get_perturbed_obs_from_render(dummy, true_obs, ALPHA, blur_x, blur_theta)
 
-        for ei in range(num_episodes):
-            true_obs, _ = env.reset()
+            pil   = Image.fromarray((obs_im * 255).clip(0, 255).astype(np.uint8))
+            small = np.asarray(pil.resize((W, H), Image.BILINEAR), dtype=np.float32) / 255.0
+            small = small[np.newaxis]
 
-            traj_states, traj_actions, traj_images = [], [], []
+            action, _ = model.predict(true_obs, deterministic=True)
 
-            for t in range(T):
-                # ── contrast + blur at the true state ────────────────────────
-                obs_im = get_perturbed_obs_from_render(env_dummy, true_obs, alpha, delta)
+            traj_states.append(np.asarray(true_obs, dtype=np.float32).copy())
+            traj_actions.append(int(action))
+            traj_images.append(small)
 
-                # ── resize to 84×84 ──────────────────────────────────────────
-                pil   = Image.fromarray((obs_im * 255).clip(0, 255).astype(np.uint8))
-                small = np.asarray(pil.resize((W, H), Image.BILINEAR), dtype=np.float32) / 255.0
-                small = small[np.newaxis]      # (1, H, W)
+            true_obs, _, terminated, truncated, _ = env.step(action)
+            if terminated or truncated:
+                break
 
-                # ── policy on the clean state ────────────────────────────────
-                action, _ = model.predict(true_obs, deterministic=True)
+        states  = np.stack(traj_states).astype(np.float32)
+        actions = np.array(traj_actions, dtype=np.int32)
+        images  = np.stack(traj_images).astype(np.float32)
+        np.savez_compressed(f"{DST}/{tag}_ep{ei:03d}.npz",
+                            states=states, actions=actions, images=images)
+        count += 1
 
-                traj_states.append(np.asarray(true_obs, dtype=np.float32).copy())
-                traj_actions.append(int(action))
-                traj_images.append(small)
+    return tag, count
 
-                true_obs, _, terminated, truncated, _ = env.step(action)
-                if terminated or truncated:
-                    break
 
-            states  = np.stack(traj_states).astype(np.float32)   # (T, 4)
-            actions = np.array(traj_actions, dtype=np.int32)      # (T,)
-            images  = np.stack(traj_images).astype(np.float32)    # (T, 1, H, W)
+def main():
+    os.makedirs(DST, exist_ok=True)
 
-            np.savez_compressed(
-                f"{dst}/{tag}_ep{ei:03d}.npz",
-                states=states, actions=actions, images=images
-            )
-            total += 1
+    blurs_x     = np.linspace(0, 1.0, num=NUM_COND)
+    blurs_theta = np.linspace(0, 1.0, num=NUM_COND)
 
-        print(f"  alpha={alpha:.4f}, delta={delta:.4f} — {num_episodes} eps")
+    # one task per condition; a distinct seed per condition for reproducibility
+    tasks = []
+    for i, bx in enumerate(blurs_x):
+        for j, bth in enumerate(blurs_theta):
+            tasks.append((float(bx), float(bth), 1000 * i + j))
 
-print(f"\nDone. {total} episode files → '{dst}'  ({time.time()-t_start:.0f}s)")
+    print(f"Conditions : {len(tasks)}  |  episodes/cond : {NUM_EPISODES}  "
+          f"|  workers : {NUM_WORKERS}")
+    t0 = time.time()
+    total = 0
+
+    # 'spawn' avoids fork-after-threaded-import issues with torch / pygame
+    ctx = mp.get_context("spawn")
+    with ctx.Pool(processes=NUM_WORKERS, initializer=_init_worker) as pool:
+        for tag, count in pool.imap_unordered(_generate_condition, tasks):
+            total += count
+            print(f"  ✓ {tag} — {count} eps   ({total} total, {time.time()-t0:.0f}s)")
+
+    print(f"\nDone. {total} episode files → '{DST}'  ({time.time()-t0:.0f}s)")
+
+
+if __name__ == "__main__":
+    main()

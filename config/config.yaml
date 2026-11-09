@@ -7,10 +7,10 @@ model:
 
 filter:
   num_particles: 200
-  process_noise_x: 0.5
-  process_noise_theta: 0.5
-  process_noise_v: 0.2
-  process_noise_w: 0.2
+  process_noise_x: 0.05
+  process_noise_theta: 0.05
+  process_noise_v: 0.05
+  process_noise_w: 0.05
   sigma_x: 0.3
   sigma_theta: 0.15
 
@@ -33,3 +33,20 @@ training:
 output:
   checkpoint_dir: output/checkpoints
   log_dir: output/logs
+coverage:                     # corrected likelihood (coverage.py, paper Sec. 4; inference only)
+  enabled: true
+  delta_x: 0.05               # state HDR level: z_x = 1 outside the (1 - delta_x) HDR of p_train
+  delta_y: 0.05               # image HDR level: z_y = 1 outside the (1 - delta_y) HDR of q_train
+  beta: 0.5                   # hyper-parameter: rate of OOD images at OOD states (sweep with evaluate.py --betas)
+  kappa_x: null                # sigmoid sharpness of the state label z_x, in std's of held-out log p (null = hard 0/1 labels)
+  kappa_y: null              # sigmoid sharpness of the image label z_y, in std's of held-out log q (null = hard 0/1 labels)
+  held_out_frac: 0.2          # fraction of training trajectories held out for tau_x, tau_y, alpha
+  max_files: null             # random subset of training trajectories to use (null = all)
+  max_kde: 4000               # support points of the state KDE
+  max_kde_image: 4000         # support points of the image-feature KDE
+  image_pca_dim: 4           # PCA-whitened encoder dimensions for the image KDE (null = all)
+  bandwidth_x: 0.10             # state KDE bandwidths (m, rad): a number, scott (rule of thumb), or cv
+  bandwidth_theta: 0.10      #   (cv = validation log-likelihood; degenerate for a deterministic policy)
+  bandwidth_image: scott         # image KDE bandwidth in whitened units: a number, scott, or cv
+  num_ref: 512                # ID fit states averaged for lbar(y)
+  max_nn: 20000               # ID fit states searched for xbar(x)

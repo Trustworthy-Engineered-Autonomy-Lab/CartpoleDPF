@@ -1,0 +1,32 @@
+Tue Oct 27 02:05:40 AM EDT 2026
+c0704a-s5.ufhpc
+/blue/iruchkin/vsaravanan/new_project/cartpole
+Conditions : 25  |  episodes/cond : 160  |  workers : 4
+  ✓ traj_bx0.0000_bth0.0000 — 160 eps   (160 total, 268s)
+  ✓ traj_bx0.0000_bth0.2500 — 160 eps   (320 total, 534s)
+  ✓ traj_bx0.0000_bth0.5000 — 160 eps   (480 total, 535s)
+  ✓ traj_bx0.0000_bth0.7500 — 160 eps   (640 total, 604s)
+  ✓ traj_bx0.0000_bth1.0000 — 160 eps   (800 total, 879s)
+  ✓ traj_bx0.2500_bth0.0000 — 160 eps   (960 total, 1152s)
+  ✓ traj_bx0.2500_bth0.2500 — 160 eps   (1120 total, 1495s)
+  ✓ traj_bx0.2500_bth0.5000 — 160 eps   (1280 total, 1592s)
+  ✓ traj_bx0.2500_bth0.7500 — 160 eps   (1440 total, 1826s)
+  ✓ traj_bx0.2500_bth1.0000 — 160 eps   (1600 total, 2068s)
+  ✓ traj_bx0.5000_bth0.0000 — 160 eps   (1760 total, 2085s)
+  ✓ traj_bx0.5000_bth0.2500 — 160 eps   (1920 total, 2530s)
+  ✓ traj_bx0.5000_bth0.5000 — 160 eps   (2080 total, 2750s)
+  ✓ traj_bx0.5000_bth0.7500 — 160 eps   (2240 total, 2921s)
+  ✓ traj_bx0.5000_bth1.0000 — 160 eps   (2400 total, 2977s)
+  ✓ traj_bx0.7500_bth0.0000 — 160 eps   (2560 total, 3120s)
+  ✓ traj_bx0.7500_bth0.2500 — 160 eps   (2720 total, 3654s)
+  ✓ traj_bx0.7500_bth0.5000 — 160 eps   (2880 total, 3827s)
+  ✓ traj_bx0.7500_bth0.7500 — 160 eps   (3040 total, 3905s)
+  ✓ traj_bx0.7500_bth1.0000 — 160 eps   (3200 total, 3988s)
+  ✓ traj_bx1.0000_bth0.0000 — 160 eps   (3360 total, 4209s)
+  ✓ traj_bx1.0000_bth0.2500 — 160 eps   (3520 total, 4679s)
+  ✓ traj_bx1.0000_bth0.5000 — 160 eps   (3680 total, 4789s)
+  ✓ traj_bx1.0000_bth0.7500 — 160 eps   (3840 total, 4799s)
+  ✓ traj_bx1.0000_bth1.0000 — 160 eps   (4000 total, 5042s)
+
+Done. 4000 episode files → 'trajectory_data_cartpole_right_decoupled_blur'  (5044s)
+Tue Oct 27 03:29:49 AM EDT 2026

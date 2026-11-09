@@ -16,7 +16,7 @@
 
 #SBATCH --partition=hpg-default        # a CPU partition — confirm the name for your allocation
 
-#SBATCH --time=12:00:00                # 25 conditions × 160 eps × 250 steps × 3 renders is slow
+#SBATCH --time=5:00:00                # 25 conditions × 160 eps × 250 steps × 3 renders is slow
 
 #SBATCH --output=logs/gen_traj_%j.log
 

@@ -82,10 +82,10 @@ class ParticleProposer(nn.Module):
         )
         self.register_buffer(
             "state_half",
-            torch.tensor([(BOUNDS["x"][0] + BOUNDS["x"][1]) / 2.0,
-                          (BOUNDS["v"][0] + BOUNDS["v"][1]) / 2.0,
-                          (BOUNDS["theta"][0] + BOUNDS["theta"][1]) / 2.0,
-                          (BOUNDS["w"][0] + BOUNDS["w"][1])/2.0]),
+            torch.tensor([(BOUNDS["x"][1] - BOUNDS["x"][0]) / 2.0,
+                          (BOUNDS["v"][1] - BOUNDS["v"][0]) / 2.0,
+                          (BOUNDS["theta"][1] - BOUNDS["theta"][0]) / 2.0,
+                          (BOUNDS["w"][1] - BOUNDS["w"][0])/2.0]),
         )
 
     def forward(self, encoding: torch.Tensor) -> torch.Tensor:
