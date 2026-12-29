@@ -35,13 +35,15 @@ output:
   log_dir: output/logs
 coverage:                     # corrected likelihood (coverage.py, paper Sec. 4; inference only)
   enabled: true
-  delta_x: 0.05               # state HDR level: z_x = 1 outside the (1 - delta_x) HDR of p_train
-  delta_y: 0.05               # image HDR level: z_y = 1 outside the (1 - delta_y) HDR of q_train
-  beta: 0.5                   # hyper-parameter: rate of OOD images at OOD states (sweep with evaluate.py --betas)
-  kappa_x: null                # sigmoid sharpness of the state label z_x, in std's of held-out log p (null = hard 0/1 labels)
-  kappa_y: null              # sigmoid sharpness of the image label z_y, in std's of held-out log q (null = hard 0/1 labels)
-  held_out_frac: 0.2          # fraction of training trajectories held out for tau_x, tau_y, alpha
-  max_files: null             # random subset of training trajectories to use (null = all)
+  delta_x: 0.01               # state HDR level: z_x = 1 outside the (1 - delta_x) HDR of p_train
+  delta_y: 0.01              # image HDR level: z_y = 1 outside the (1 - delta_y) HDR of q_train
+  beta: 0.9                  # hyper-parameter: rate of OOD images at OOD states (sweep with evaluate.py --betas)
+  kappa_x: null               # state label z_x: null = hard 0/1 | number = sigmoid sharpness (std's of held-out log p) | ratio = 1 - min(1, p/tau)
+  kappa_y: null               # image label z_y: same options (std's of held-out log q)
+  held_out_source: test       # held-out data for tau_x, tau_y, alpha: test = the split's test_files (all) | train = held_out_frac of train_files
+  max_held_out: null          # random subset of test_files for the held-out part (null = all)
+  held_out_frac: 0.2          # only for held_out_source: train
+  max_files: null             # random subset of train_files for the fit part (null = all)
   max_kde: 4000               # support points of the state KDE
   max_kde_image: 4000         # support points of the image-feature KDE
   image_pca_dim: 4           # PCA-whitened encoder dimensions for the image KDE (null = all)
@@ -49,4 +51,3 @@ coverage:                     # corrected likelihood (coverage.py, paper Sec. 4;
   bandwidth_theta: 0.10      #   (cv = validation log-likelihood; degenerate for a deterministic policy)
   bandwidth_image: scott         # image KDE bandwidth in whitened units: a number, scott, or cv
   num_ref: 512                # ID fit states averaged for lbar(y)
-  max_nn: 20000               # ID fit states searched for xbar(x)

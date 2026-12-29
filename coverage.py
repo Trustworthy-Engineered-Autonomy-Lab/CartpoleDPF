@@ -6,28 +6,34 @@ Corrected likelihood for the CartPole particle filter (paper Sec. 4).
 A state x is the pose (cart position x, pole angle theta) -- the part of the
 state the learned likelihood l_theta reads.  States and images are labelled
 out of distribution (OOD) relative to highest-density regions (HDRs) of the
-training data, through a sigmoid of the log-density margin:
+training data (1 = OOD, 0 = ID):
 
-    z_x(x) = sigmoid( k_x [log tau_x - log p_train(x)] )     in [0, 1]
-    z_y(y) = sigmoid( k_y [log tau_y - log q_train(y)] )
+    z_x(x) = 1[ p_train(x) < tau_x ]        z_y(y) = 1[ q_train(y) < tau_y ]
     tau_x, tau_y : delta_x / delta_y quantiles of log p_train / log q_train over
-                   held-out data (z = 0.5 on the HDR boundary)
-    k_x, k_y     : kappa_x / kappa_y divided by the std of the held-out log
-                   densities, so kappa is in units of that spread (scale free)
+                   held-out data
 
-With kappa = None the sigmoid becomes the paper's hard indicator
-z = 1[p < tau].  The learned likelihood is replaced by paper eq. (11), the
-label-weighted mix of the four cells of eq. (10):
+Soft labels (kappa_x / kappa_y)
+    kappa = None      hard:     z = 1[p < tau]
+    kappa = <number>  sigmoid:  z = sigmoid(-kappa/std(log p) * (log p - log tau))
+                      (kappa in units of the spread of the held-out log densities)
+    kappa = "ratio"   ratio:    z = 1 - min(1, p / tau)
+                      (0 inside the HDR, continuous at tau, no sharpness parameter)
+With soft labels z_x and z_y are weights in [0, 1] that blend the four cells.
 
-    l_corr = (1-z_x)(1-z_y) l_theta(y|x)                + (1-z_x) z_y lbar(y)
-           + z_x (1-z_y) (1-beta)/(1-alpha) l_theta(y|xbar(x)) + z_x z_y (beta/alpha) lbar(y)
+Corrected likelihood (four-case table, paper eqs. 10-11)
+
+                   |  ID image                 |  OOD image
+    ---------------+---------------------------+-------------------
+    ID state       |  l_theta(y | x)           |  lbar(y)
+    OOD state      |  (1-beta)/(1-alpha) lbar(y) |  beta/alpha lbar(y)
+
+    l_corr(y|x) = (1-z_x)(1-z_y) l_theta(y|x) + (1-z_x) z_y lbar(y)
+                + z_x (1-z_y) (1-beta)/(1-alpha) lbar(y) + z_x z_y beta/alpha lbar(y)
 
     alpha    : rate of OOD images among held-out pairs with ID states
                (soft counts: sum (1-z_x) z_y / sum (1-z_x))
     beta     : hyper-parameter (rate of OOD images at OOD states; swept)
     lbar(y)  : mean of l_theta(y | x_n) over ID fit states, weighted by 1 - z_x
-    xbar(x)  : x itself inside the HDR, else the nearest fit state inside the
-               HDR in standardized coordinates
 
 With hard labels and every state and image ID, the corrected likelihood equals
 l_theta exactly, so the corrected filter reproduces the nominal one (same
@@ -39,8 +45,10 @@ Estimators (paper "Approximations"):
               theta (theta is periodic on [-pi, pi])
     q_train : KDE on the encoder features of fit images, after PCA whitening
               (isotropic Gaussian kernel in the whitened space)
-    The training trajectories are split BY TRAJECTORY into a fit part (density
-    estimates, lbar, xbar) and a held-out part H (thresholds, alpha).
+    Fit part (density estimates, lbar): the train_files of the training split.
+    Held-out part H (thresholds, alpha): the test_files of the training split
+    (coverage.held_out_source = "test", default; "train" = the old split of the
+    train_files BY TRAJECTORY with held_out_frac).
     Each KDE bandwidth is a fixed number, "scott" (Scott's rule), or "cv":
     the rule-of-thumb value times the factor that maximises the log-likelihood
     of fit samples from trajectories that supply no KDE support points
@@ -57,7 +65,7 @@ import json
 import math
 import os
 import random
-from typing import Dict, Optional, Union
+from typing import Dict, Optional, Tuple, Union
 
 import numpy as np
 import torch
@@ -68,6 +76,8 @@ _LOG_2PI = math.log(2.0 * math.pi)
 X_MIN, X_MAX = (float(b) for b in BOUNDS["x"])
 TH_MIN, TH_MAX = -math.pi, math.pi
 BANDWIDTH_FACTORS = (0.1, 0.15, 0.25, 0.35, 0.5, 0.7, 1.0, 1.4, 2.0)   # x rule-of-thumb, for selection
+
+Kappa = Optional[Union[float, str]]
 
 
 def wrap_angle(a: torch.Tensor) -> torch.Tensor:
@@ -175,6 +185,108 @@ def encode_files(dpf, files, device, batch: int = 512, verbose: bool = True):
     return torch.cat(poses), torch.cat(encs), torch.cat(traj)
 
 
+def config_beta(cfg: dict, cov: Optional["CoverageModel"] = None) -> float:
+    """
+    beta to filter with: cfg['coverage']['beta'] (a hyperparameter; changing it needs no refit),
+    else the value stored in the coverage model, else 0.5.
+    """
+    b = (cfg.get("coverage", {}) or {}).get("beta")
+    if b is not None:
+        return float(b)
+    return float(cov.beta) if cov is not None else 0.5
+
+
+def beta_note(beta: float, cov: "CoverageModel", stored: Optional[float] = None) -> str:
+    """One-line description of the beta in use (vs the value `stored` in the coverage file, alpha,
+    beta <= alpha warning)."""
+    stored = float(cov.beta if stored is None else stored)
+    msg = f"beta = {beta:g}"
+    if abs(stored - beta) > 1e-12:
+        msg += f" (coverage file was fitted with beta = {stored:g}; beta needs no refit)"
+    if beta <= cov.alpha:
+        msg += f"  WARNING: beta <= alpha = {cov.alpha:.4f}, novelty uninformative"
+    return msg
+
+
+HELD_OUT_SOURCES = ("test", "train")
+
+
+def held_out_source(cfg: dict) -> str:
+    src = str((cfg.get("coverage", {}) or {}).get("held_out_source", "test")).lower()
+    if src not in HELD_OUT_SOURCES:
+        raise ValueError(f"coverage.held_out_source must be one of {HELD_OUT_SOURCES}, got {src!r}")
+    return src
+
+
+def encode_split(dpf, split_manifest: str, cfg: dict, device, seed: int = 0,
+                 verbose: bool = True) -> dict:
+    """
+    The coverage-fitting data of a split, each part encoded once.
+    Returns {"fit": (pose, enc, traj), "held_out": (pose, enc, traj), "info": dict}.
+
+    cfg['coverage']['held_out_source'] (default "test"):
+      "test"   fit part = the split's train_files (all, or a random cfg max_files subset);
+               held-out part = the split's test_files (all, or a random cfg max_held_out subset).
+               The test trajectories of the training policy were not trained on, so they are
+               held out from the DPF as well as from the KDEs.
+      "train"  (old behaviour) the train_files, shuffled with `seed`, split BY TRAJECTORY into
+               a fit part and a held-out part of cfg held_out_frac.
+    """
+    cc = cfg.get("coverage", {}) or {}
+    src = held_out_source(cfg)
+    max_files = cc.get("max_files")
+    files = sorted(manifest_files(split_manifest, ("train_files",),
+                                  None if max_files is None else int(max_files), seed))
+    if src == "test":
+        max_ho = cc.get("max_held_out")
+        ho_files = sorted(manifest_files(split_manifest, ("test_files",),
+                                         None if max_ho is None else int(max_ho), seed))
+        fit_files = files
+        overlap = set(ho_files) & set(fit_files)
+        if overlap:
+            raise RuntimeError(f"{split_manifest}: {len(overlap)} files are in both train_files and test_files")
+        if not ho_files:
+            raise RuntimeError(f"{split_manifest}: no readable test_files for the held-out part")
+        if not fit_files:
+            raise RuntimeError(f"{split_manifest}: no readable train_files for the fit part")
+    else:
+        random.Random(seed).shuffle(files)
+        n_ho = max(1, int(round(float(cc.get("held_out_frac", 0.1)) * len(files))))
+        if len(files) - n_ho < 1:
+            raise RuntimeError(f"Need at least 2 training trajectories, found {len(files)}.")
+        ho_files, fit_files = files[:n_ho], files[n_ho:]
+    if verbose:
+        print(f"[coverage] fit: {len(fit_files)} train_files | held-out: {len(ho_files)} "
+              f"{'test_files' if src == 'test' else 'train_files (held_out_frac)'}")
+    info = dict(held_out_source=src, n_fit_traj=len(fit_files), n_held_out_traj=len(ho_files))
+    return {"fit": encode_files(dpf, fit_files, device, verbose=verbose),
+            "held_out": encode_files(dpf, ho_files, device, verbose=verbose),
+            "info": info}
+
+
+def fit_kwargs(cfg: dict) -> dict:
+    """Keyword arguments of CoverageModel.fit from cfg['coverage'] (everything but the data and seed)."""
+    cc = cfg.get("coverage", {}) or {}
+    def bw(k, default):
+        v = cc.get(k, default)
+        v = default if v is None else v
+        return v if isinstance(v, str) else float(v)
+    return dict(
+        delta_x=float(cc.get("delta_x", 0.05)),
+        delta_y=float(cc.get("delta_y", 0.05)),
+        beta=float(cc.get("beta", 0.5)),
+        kappa_x=cc.get("kappa_x"),
+        kappa_y=cc.get("kappa_y"),
+        max_kde=int(cc.get("max_kde", 4000)),
+        max_kde_image=int(cc.get("max_kde_image", cc.get("max_kde", 4000))),
+        image_pca_dim=(None if cc.get("image_pca_dim") is None else int(cc["image_pca_dim"])),
+        bandwidth_x=bw("bandwidth_x", "scott"),
+        bandwidth_theta=bw("bandwidth_theta", "scott"),
+        bandwidth_image=bw("bandwidth_image", "cv"),
+        num_ref=int(cc.get("num_ref", 512)),
+    )
+
+
 # ── the model ──────────────────────────────────────────────────────────────
 
 class CoverageModel:
@@ -186,6 +298,9 @@ class CoverageModel:
         state.setdefault("scale_y", None)
         state.setdefault("kappa_x", None)
         state.setdefault("kappa_y", None)
+        # files saved before the 'ratio' mode existed: infer the mode from the scale
+        state.setdefault("mode_x", "hard" if state["scale_x"] is None else "sigmoid")
+        state.setdefault("mode_y", "hard" if state["scale_y"] is None else "sigmoid")
         if "ref_w" not in state:
             state["ref_w"] = torch.ones(state["ref_pose"].shape[0])
         self.state = state
@@ -224,45 +339,17 @@ class CoverageModel:
     def fit_from_split(cls, dpf, split_manifest: str, cfg: dict, device,
                        seed: int = 0, verbose: bool = True) -> "CoverageModel":
         """
-        Encode the training trajectories of a split, split them BY TRAJECTORY
-        into fit / held-out parts and fit with hyper-parameters from
+        Encode a split's fit trajectories (train_files) and held-out trajectories
+        (test_files by default; see encode_split) and fit with hyper-parameters from
         cfg['coverage'].
         """
-        cc = cfg.get("coverage", {}) or {}
-        def bw(k, default):
-            v = cc.get(k, default)
-            v = default if v is None else v
-            return v if isinstance(v, str) else float(v)
-        max_files = cc.get("max_files")
-        files = manifest_files(split_manifest, ("train_files",),
-                               None if max_files is None else int(max_files), seed)
-        files = sorted(files)
-        random.Random(seed).shuffle(files)
-        n_ho = max(1, int(round(float(cc.get("held_out_frac", 0.1)) * len(files))))
-        if len(files) - n_ho < 1:
-            raise RuntimeError(f"Need at least 2 training trajectories, found {len(files)}.")
-        ho_files, fit_files = files[:n_ho], files[n_ho:]
-        if verbose:
-            print(f"[coverage] {len(fit_files)} fit + {len(ho_files)} held-out trajectories")
-        fit_pose, fit_enc, fit_traj = encode_files(dpf, fit_files, device, verbose=verbose)
-        ho_pose, ho_enc, _ = encode_files(dpf, ho_files, device, verbose=verbose)
-        return cls.fit(
-            fit_pose, fit_enc, ho_pose, ho_enc, device, fit_traj=fit_traj,
-            delta_x=float(cc.get("delta_x", 0.05)),
-            delta_y=float(cc.get("delta_y", 0.05)),
-            beta=float(cc.get("beta", 0.5)),
-            kappa_x=(None if cc.get("kappa_x") is None else float(cc["kappa_x"])),
-            kappa_y=(None if cc.get("kappa_y") is None else float(cc["kappa_y"])),
-            max_kde=int(cc.get("max_kde", 4000)),
-            max_kde_image=int(cc.get("max_kde_image", cc.get("max_kde", 4000))),
-            image_pca_dim=(None if cc.get("image_pca_dim") is None else int(cc["image_pca_dim"])),
-            bandwidth_x=bw("bandwidth_x", "scott"),
-            bandwidth_theta=bw("bandwidth_theta", "scott"),
-            bandwidth_image=bw("bandwidth_image", "cv"),
-            num_ref=int(cc.get("num_ref", 512)),
-            max_nn=int(cc.get("max_nn", 20000)),
-            seed=seed, verbose=verbose,
-        )
+        data = encode_split(dpf, split_manifest, cfg, device, seed, verbose)
+        fit_pose, fit_enc, fit_traj = data["fit"]
+        ho_pose, ho_enc, _ = data["held_out"]
+        cov = cls.fit(fit_pose, fit_enc, ho_pose, ho_enc, device, fit_traj=fit_traj,
+                      **fit_kwargs(cfg), seed=seed, verbose=verbose)
+        cov.state.update(data["info"])          # recorded so stale files can be detected
+        return cov
 
     @classmethod
     @torch.no_grad()
@@ -278,8 +365,8 @@ class CoverageModel:
         delta_x:         float = 0.05,
         delta_y:         float = 0.05,
         beta:            float = 0.5,
-        kappa_x:         Optional[float] = 3.0,   # None: hard labels
-        kappa_y:         Optional[float] = 3.0,
+        kappa_x:         Kappa = None,   # None: hard | number: sigmoid | "ratio": 1 - min(1, p/tau)
+        kappa_y:         Kappa = None,
         max_kde:         int   = 4000,
         max_kde_image:   int   = 4000,
         image_pca_dim:   Optional[int]   = 16,
@@ -287,12 +374,13 @@ class CoverageModel:
         bandwidth_theta: Union[float, str] = "scott",
         bandwidth_image: Union[float, str] = "cv",
         num_ref:         int   = 512,
-        max_nn:          int   = 20000,
         n_val:           int   = 5000,
         val_traj_frac:   float = 0.2,
         seed:            int   = 0,
         verbose:         bool  = True,
     ) -> "CoverageModel":
+        mode_x, kx = _parse_kappa(kappa_x)
+        mode_y, ky = _parse_kappa(kappa_y)
         g = torch.Generator().manual_seed(seed)
         dev = torch.device(device)
         f32 = torch.float32
@@ -362,16 +450,16 @@ class CoverageModel:
         # ── sigmoid sharpness, in units of the held-out log-density spread ──
         std_logp = max(float(logp_ho.double().std()), 1e-6)
         std_logq = max(float(logq_ho.double().std()), 1e-6)
-        scale_x = None if kappa_x is None else kappa_x / std_logp
-        scale_y = None if kappa_y is None else kappa_y / std_logq
+        scale_x = None if kx is None else kx / std_logp
+        scale_y = None if ky is None else ky / std_logq
 
         # ── alpha on the held-out part (soft counts) ───────────────────────
-        zx_ho = _ood_label(logp_ho, log_tau_x, scale_x).double()
-        zy_ho = _ood_label(logq_ho, log_tau_y, scale_y).double()
+        zx_ho = _ood_label(logp_ho, log_tau_x, scale_x, mode_x).double()
+        zy_ho = _ood_label(logq_ho, log_tau_y, scale_y, mode_y).double()
         alpha_hat = float(((1 - zx_ho) * zy_ho).sum() / (1 - zx_ho).sum().clamp_min(1e-12))
         alpha = min(max(alpha_hat, 1e-4), 1 - 1e-4)
 
-        # ── states inside the HDR: lbar reference and xbar bank ────────────
+        # ── states inside the HDR: reference states of lbar ─────────────────
         logp_fit = state_logp(fit_pose)
         id_mask = logp_fit >= log_tau_x
         id_pose = fit_pose[id_mask]
@@ -379,24 +467,20 @@ class CoverageModel:
             raise RuntimeError("No ID fit states; check delta_x.")
         id_perm = torch.randperm(len(id_pose), generator=g)
         ref_pose = id_pose[id_perm[:num_ref]]
-        ref_w = 1 - _ood_label(logp_fit[id_mask][id_perm[:num_ref]], log_tau_x, scale_x)
-        nn_bank = id_pose[id_perm[:max_nn]]
-        std_x = float(fit_pose[:, 0].std())
-        std_theta = _circ_std(fit_pose[:, 1])
+        ref_w = 1 - _ood_label(logp_fit[id_mask][id_perm[:num_ref]], log_tau_x, scale_x, mode_x)
 
         state = dict(
             # p_train
             kde_support=sup.cpu(), kde_hx=hx, kde_htheta=ht, log_tau_x=log_tau_x,
-            scale_x=scale_x, kappa_x=kappa_x,
+            scale_x=scale_x, kappa_x=kappa_x, mode_x=mode_x,
             # q_train
             enc_mean=enc_mean.to(f32), enc_whiten=W.to(f32), img_support=sup_y.cpu(),
             kde_hy=hy, log_tau_y=log_tau_y, image_pca_dim=keep,
-            scale_y=scale_y, kappa_y=kappa_y,
+            scale_y=scale_y, kappa_y=kappa_y, mode_y=mode_y,
             # rates
             alpha=alpha, alpha_hat=alpha_hat, beta=float(beta),
-            # lbar and xbar
-            ref_pose=ref_pose.to(f32), ref_w=ref_w.to(f32), nn_bank=nn_bank.to(f32),
-            std_x=std_x, std_theta=std_theta,
+            # lbar
+            ref_pose=ref_pose.to(f32), ref_w=ref_w.to(f32),
             delta_x=delta_x, delta_y=delta_y,
         )
         model = cls(state).to(dev)
@@ -411,11 +495,17 @@ class CoverageModel:
                   f"log tau_x={log_tau_x:.3f} (delta_x={delta_x})")
             print(f"[coverage]   image KDE: {sup_y.shape[0]} support images, PCA {keep}/{E} dims "
                   f"({explained:.1%} variance), h_y={hy:.4f}  log tau_y={log_tau_y:.2f} (delta_y={delta_y})")
-            print(f"[coverage]   labels: " + ("hard (kappa = None)" if scale_x is None else f"sigmoid kappa_x={kappa_x}")
-                  + ", " + ("hard (kappa = None)" if scale_y is None else f"sigmoid kappa_y={kappa_y}")
-                  + "   (counts below are soft sums when sigmoid)")
-            print(f"[coverage]   alpha_hat={alpha_hat:.4f}  beta (hyper-parameter)={beta:.4f}  "
-                  f"ID fit states={len(id_pose)}  xbar bank={len(nn_bank)}  lbar refs={len(ref_pose)}")
+            print(f"[coverage]   labels: z_x {_mode_str(mode_x, kappa_x)}, z_y {_mode_str(mode_y, kappa_y)}"
+                  + ("   (counts below are soft sums)" if (mode_x, mode_y) != ("hard", "hard") else ""))
+            if mode_y == "ratio":
+                below = logq_ho < log_tau_y
+                if bool(below.any()):
+                    med = float(torch.median(zy_ho[below]))
+                    print(f"[coverage]   ratio mode: median z_y over held-out images below tau_y = "
+                          f"{med:.4f} (~1 => effectively hard in the image-feature space)")
+            print(f"[coverage]   alpha_hat={alpha_hat:.4f}  beta (hyper-parameter)={beta:.4f}"
+                  + ("  (WARNING: beta <= alpha, novelty uninformative)" if beta <= alpha else "")
+                  + f"  ID fit states={len(id_pose)}  lbar refs={len(ref_pose)}")
             print_label_tables(tables)
         return model
 
@@ -427,8 +517,8 @@ class CoverageModel:
         return _pose_kde_logp(q, self.kde_support, self.kde_hx, self.kde_htheta).reshape(x.shape)
 
     def state_ood(self, x: torch.Tensor, theta: torch.Tensor) -> torch.Tensor:
-        """z_x in [0, 1] (0 / 1 with hard labels): how far the pose is outside the HDR."""
-        return _ood_label(self.state_logdensity(x, theta), self.log_tau_x, self.scale_x)
+        """z_x in [0, 1] (0 / 1 with hard labels) for poses of any (matching) shape."""
+        return _ood_label(self.state_logdensity(x, theta), self.log_tau_x, self.scale_x, self.mode_x)
 
     def state_out_of_hdr(self, x: torch.Tensor, theta: torch.Tensor) -> torch.Tensor:
         """Hard label: True where the pose is outside the (1 - delta_x) HDR."""
@@ -445,7 +535,7 @@ class CoverageModel:
 
     def image_ood(self, encoding: torch.Tensor) -> torch.Tensor:
         """z_y in [0, 1] (0 / 1 with hard labels) for encodings (B, E) -> (B,)."""
-        return _ood_label(self.image_logdensity(encoding), self.log_tau_y, self.scale_y)
+        return _ood_label(self.image_logdensity(encoding), self.log_tau_y, self.scale_y, self.mode_y)
 
     def label_table(self, pose: torch.Tensor, enc: torch.Tensor, chunk: int = 65536) -> dict:
         """
@@ -465,27 +555,6 @@ class CoverageModel:
                     beta=(float((zx * zy).sum()) / n_ood) if n_ood > 0 else float("nan"))
 
     # ── pieces of the correction ───────────────────────────────────────────
-
-    def nearest_id_state(self, x: torch.Tensor, theta: torch.Tensor, chunk: int = 1024):
-        """xbar: nearest ID fit pose in standardized coordinates (theta wrapped)."""
-        q = torch.stack([x.reshape(-1), theta.reshape(-1)], -1).to(self.nn_bank)
-        bank = self.nn_bank
-        idx = []
-        for i in range(0, q.shape[0], chunk):
-            qi = q[i:i + chunk]
-            dx = (qi[:, None, 0] - bank[None, :, 0]) / self.std_x
-            dt = wrap_angle(qi[:, None, 1] - bank[None, :, 1]) / self.std_theta
-            idx.append((dx ** 2 + dt ** 2).argmin(1))
-        nn = bank[torch.cat(idx)] if idx else bank[:0]
-        return nn[:, 0].reshape(x.shape), nn[:, 1].reshape(x.shape)
-
-    def xbar(self, x: torch.Tensor, theta: torch.Tensor):
-        """xbar(x): x itself inside the HDR, else the nearest ID fit pose."""
-        bx, bt = x.clone(), theta.clone()
-        out = self.state_logdensity(x, theta) < self.log_tau_x
-        if bool(out.any()):
-            bx[out], bt[out] = self.nearest_id_state(x[out], theta[out])
-        return bx, bt
 
     def reference_likelihood(self, encoding: torch.Tensor, likelihood_fn) -> torch.Tensor:
         """lbar(y): (1 - z_x)-weighted mean of l_theta(y | x_n) over ID reference poses -> (B, 1)."""
@@ -509,50 +578,73 @@ class CoverageModel:
         likelihood_fn,                 # (enc_flat, x_flat, theta_flat) -> (K, 1),
                                        # e.g. DifferentiableParticleFilter.likelihood_xtheta
         zx:   Optional[torch.Tensor] = None,   # (B, N) precomputed state labels
-        xbar: Optional[tuple] = None,          # precomputed self.xbar(x, theta), each (B, N)
     ) -> torch.Tensor:                 # (B, N) corrected likelihood (paper eq. 11)
         B, N = liks.shape
-        if zx is None:
-            logd = self.state_logdensity(x, theta)
-            zx = _ood_label(logd, self.log_tau_x, self.scale_x)
-            outside = logd < self.log_tau_x                  # xbar(x) != x here
-        else:
-            outside = (xbar[0] != x) | (xbar[1] != theta) if xbar is not None else zx > 0
-        zx = zx.to(liks)
-        zy = self.image_ood(encoding).to(liks).unsqueeze(1).expand(B, N)
+        zx = (self.state_ood(x, theta) if zx is None else zx).to(liks)
+        zy = self.image_ood(encoding).to(liks).unsqueeze(1)             # (B, 1)
         if not self.use_zx:
             zx = torch.zeros_like(zx)
         if not self.use_zy:
             zy = torch.zeros_like(zy)
+        # ID state and ID image everywhere: l_corr = l_theta (skip the lbar evaluations)
+        if not (bool((zx > 0).any()) or bool((zy > 0).any())):
+            return liks
         if self.use_rates:
             a = (1.0 - self.beta) / (1.0 - self.alpha)
             r = self.beta / self.alpha
         else:
             a = r = 1.0
-
-        # l_theta at xbar(x): equal to liks inside the HDR, recomputed outside it
-        l_xbar = liks.clone()
-        m = outside & (zx * (1 - zy) > 0)
-        if bool(m.any()):
-            if xbar is None:
-                bx, bt = self.nearest_id_state(x[m], theta[m])
-            else:
-                bx, bt = xbar[0][m], xbar[1][m]
-            b_idx = torch.arange(B, device=liks.device).unsqueeze(1).expand(B, N)[m]
-            l_xbar[m] = likelihood_fn(encoding[b_idx], bx, bt).reshape(-1).to(liks)
-
-        out = (1 - zx) * (1 - zy) * liks + a * zx * (1 - zy) * l_xbar
-        if bool((zy > 0).any()):
-            lbar = self.reference_likelihood(encoding, likelihood_fn).to(liks)   # (B, 1)
-            out = out + ((1 - zx) + r * zx) * zy * lbar
-        return out
+        lbar = self.reference_likelihood(encoding, likelihood_fn).to(liks)   # (B, 1)
+        return combine_likelihoods(zx, zy, liks, lbar, a, r)
 
 
-def _ood_label(logd: torch.Tensor, log_tau: float, scale: Optional[float]) -> torch.Tensor:
-    """OOD label from a log density: hard 1[logd < log_tau] if scale is None, else a sigmoid."""
-    if scale is None:
-        return (logd < log_tau).to(logd.dtype if logd.is_floating_point() else torch.float32)
-    return torch.sigmoid(scale * (log_tau - logd))
+def combine_likelihoods(
+    z_x:  torch.Tensor,    # (B, N)  OOD label of each particle
+    z_y:  torch.Tensor,    # (B, 1)  OOD label of the image
+    liks: torch.Tensor,    # (B, N)  l_theta(y | x)
+    lbar: torch.Tensor,    # (B, 1)  lbar(y)
+    a:    float,           # (1 - beta) / (1 - alpha)   OOD state, ID image
+    r:    float,           # beta / alpha               OOD state, OOD image
+) -> torch.Tensor:         # (B, N)
+    """The four-case table of the corrected likelihood (labels may be soft)."""
+    return ((1.0 - z_x) * (1.0 - z_y) * liks
+            + ((1.0 - z_x) * z_y + z_x * (1.0 - z_y) * a + z_x * z_y * r) * lbar)
+
+
+def _parse_kappa(kappa: Kappa) -> Tuple[str, Optional[float]]:
+    """kappa -> (mode, sharpness).  mode in {'hard', 'sigmoid', 'ratio'}."""
+    if kappa is None:
+        return "hard", None
+    if isinstance(kappa, str):
+        k = kappa.strip().lower()
+        if k == "ratio":
+            return "ratio", None
+        if k in ("none", "null", "hard"):
+            return "hard", None
+        try:
+            return "sigmoid", float(k)
+        except ValueError:
+            raise ValueError(f"kappa must be null, a number or 'ratio', got {kappa!r}") from None
+    return "sigmoid", float(kappa)
+
+
+def _mode_str(mode: str, kappa) -> str:
+    return {"hard": "hard", "ratio": "ratio 1 - min(1, p/tau)"}.get(mode, f"sigmoid kappa={kappa}")
+
+
+def _ood_label(logd: torch.Tensor, log_tau: float, scale: Optional[float],
+               mode: str = "hard") -> torch.Tensor:
+    """
+    OOD label z (1 = OOD) from a log density and the log threshold.
+        hard    : 1[logd < log_tau]
+        sigmoid : sigmoid(scale * (log_tau - logd))
+        ratio   : 1 - min(1, exp(logd - log_tau)) = 1 - min(1, density / tau)
+    """
+    if mode == "ratio":
+        return 1.0 - (logd - log_tau).clamp(max=0.0).exp()
+    if mode == "sigmoid" and scale is not None:
+        return torch.sigmoid(scale * (log_tau - logd))
+    return (logd < log_tau).to(logd.dtype if logd.is_floating_point() else torch.float32)
 
 
 def print_label_tables(tables: Dict[str, dict]) -> None:

@@ -9,9 +9,10 @@ Usage:
         --output output/checkpoints/coverage_right.pt
 
 The split must be the one the checkpoint was TRAINED on: the ID/OOD labels
-describe which poses / images the model saw during training.  Its training
-trajectories are split by trajectory into a fit part and a held-out part
-(coverage.held_out_frac); see coverage.py for what is fitted on each.
+describe which poses / images the model saw during training.  The fit part is its
+train_files and the held-out part its test_files (coverage.held_out_source = test;
+all of them unless coverage.max_files / max_held_out are set); see coverage.py for
+what is fitted on each.
 """
 
 from __future__ import annotations
