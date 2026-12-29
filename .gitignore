@@ -9,5 +9,4 @@ eval_results_cartpole/
 decoder_eval/
 likelihood_results_new/
 state_coverage/
-baselines/
 logs/

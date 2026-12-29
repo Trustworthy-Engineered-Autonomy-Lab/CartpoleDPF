@@ -1,0 +1,40 @@
+# Latent-KalmanNet baseline (CartPole port of the MountainCar version).
+# Encoder = DPF observation encoder architecture + Linear(encoding_dim -> obs_dim), trained
+# end-to-end with the KalmanNet gain through the filter.
+
+model:
+  obs_dim: 3                 # latent pseudo-observation ~ [x / 2.4, sin theta, cos theta] (dim of h)
+  encoding_dim: 128          # = DPF encoder encoding_dim (MountainCar: encoder_hidden)
+  dropout: 0.0               # as in the MountainCar config
+
+kalmannet:
+  in_mult: 5                 # width multiplier of the input embeddings
+  out_mult: 10               # width multiplier of the gain read-out FC2
+  hidden_mult: 1             # 1 = GRU hidden sizes m^2, m^2, n^2 as in the KalmanNet paper
+  feature_norm: l2           # "l2" = official KalmanNet code | "none"
+  tbptt: 10                  # truncated BPTT: detach the filter state every k steps (training
+                             # only; 0 = full BPTT -> gradients overflow to NaN, see latent_kalmannet.py)
+  project_state: false       # true: hard-clamp posterior x, v, w to dpf.BOUNDS (zero gradient at
+                             # the bounds -> estimates got stuck at the track ends; not recommended)
+  norm_eps: 1.0e-3           # floor of ||v|| in the L2 normalisation (official 1e-12 -> NaN here)
+
+data:
+  seq_len: 20                # MountainCar: 20.  Longer here: the GRU state is unrolled over
+                             # whole 250-step trajectories at evaluation time
+  batch_size: 32
+  num_workers: 4
+
+training:
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  num_epochs: 200
+  patience: 20
+  grad_clip: 1.0
+  loss_target: state         # "state" (paper: MSE on full state) | "pose" (x, theta only)
+  vel_weight: 1.0            # weight of the v, w terms (normalised units), loss_target=state
+  encoder_warmup_epochs: 3   # supervised encoder-only epochs (y -> [x/2.4, sin, cos]) before joint
+                             # training; anchors y to the range of h.  0 diverged on the right split
+
+output:
+  checkpoint_dir: output/baselines/kalmannet/checkpoints
+  log_dir: output/baselines/kalmannet/logs

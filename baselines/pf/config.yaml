@@ -1,0 +1,42 @@
+# Conventional particle-filter baseline (CartPole).
+# The perception model trained here gives the point estimate of the pose the PF operates on.
+
+dpf_config: config/config.yaml   # process noise and the mle-loss kernel widths are read from here
+
+model:                       # PerceptionNet = DPF ObservationEncoder + point head
+  encoding_dim: 128          # same as the DPF encoder (config/config.yaml)
+  dropout: 0.1               # same as the DPF encoder
+  head_hidden: 64            # hidden width of the point head (encoding -> [x, sin th, cos th])
+
+filter:
+  num_particles: 200
+  init_mode: observation     # observation | uniform | reset   (see pf.py)
+  # process_noise_x: 0.05    # uncomment to override the DPF config values
+  # process_noise_v: 0.05
+  # process_noise_theta: 0.05
+  # process_noise_w: 0.05
+
+data:
+  seq_len: 20
+  batch_size: 32
+  num_workers: 4
+
+training:                    # perception model (image -> pose), supervised MSE
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-5
+  num_epochs: 200
+  patience: 20
+  grad_clip: 1.0
+
+tuning:                      # measurement-noise tuning (tune_noise.py)
+  criterion: mle             # mle (DPF training loss, losses.mle_loss) | rmse (pose risk, as evaluate.py)
+  max_files: 200             # held-out trajectories used (whole trajectories, from t = 0)
+  grid_low: 0.25             # coarse log grid of the scale s: sigma = s * residual std (per component)
+  grid_high: 8.0
+  num_grid: 16
+  num_refine: 9              # fine log grid around the best coarse value
+  repeats: 2                 # filter runs (different seeds) averaged per candidate
+
+output:
+  checkpoint_dir: output/baselines/pf/checkpoints
+  log_dir: output/baselines/pf/logs
