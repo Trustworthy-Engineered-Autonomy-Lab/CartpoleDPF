@@ -1,0 +1,43 @@
+evaluate.py  2026-11-11 15:12:13
+  evaluate.py --split splits/split_cartpole_right_decoupled_blur.json splits/split_cartpole_left_decoupled_blur.json --checkpoint output/checkpoints/best_model_right.pt output/checkpoints/best_model_left.pt --coverage output/checkpoints/coverage_right.pt output/checkpoints/coverage_left.pt --pf-perception output/baselines/pf/checkpoints/perception_right.pt output/baselines/pf/checkpoints/perception_left.pt --kalmannet output/baselines/kalmannet/checkpoints/kalmannet_right.pt output/baselines/kalmannet/checkpoints/kalmannet_left.pt --ablations no_zx no_zy no_rates --gated --out-dir output/eval_cross
+[right] loaded coverage model from output/checkpoints/coverage_right.pt
+[right] PF baseline: output/baselines/pf/checkpoints/perception_right.pt  sigma_x=0.0037  sigma_theta=0.0046  init=observation
+[right] Latent-KalmanNet: output/baselines/kalmannet/checkpoints/kalmannet_right.pt
+[left] loaded coverage model from output/checkpoints/coverage_left.pt
+[left] PF baseline: output/baselines/pf/checkpoints/perception_left.pt  sigma_x=0.0047  sigma_theta=0.0046  init=observation
+[left] Latent-KalmanNet: output/baselines/kalmannet/checkpoints/kalmannet_left.pt
+
+Label counts and empirical rates under the right coverage model (fit / held out: from coverage_fit)
+  data                        n   n(Zx=1)   n(Zy=1)  n(Zx=1,Zy=1)  n(Zx=0,Zy=1)    alpha     beta
+  fit                    640000     31911     31976          8558         23418   0.0385   0.2682
+  held out               160000      8000      8000          2189          5811   0.0382   0.2736
+  right (test)           200000      9770      9891          2568          7323   0.0385   0.2628
+  left (test)            200000     80267     68970         68898            72   0.0006   0.8584
+  filter uses alpha_hat = 0.0382, fitted beta = 0.5000
+
+Label counts and empirical rates under the left coverage model (fit / held out: from coverage_fit)
+  data                        n   n(Zx=1)   n(Zy=1)  n(Zx=1,Zy=1)  n(Zx=0,Zy=1)    alpha     beta
+  fit                    640000     32942     32360         16774         15586   0.0257   0.5092
+  held out               160000      8000      8000          4129          3871   0.0255   0.5161
+  left (test)            200000      9912      9899          5058          4841   0.0255   0.5103
+  right (test)           200000     78676     65063         58662          6401   0.0528   0.7456
+  filter uses alpha_hat = 0.0255, fitted beta = 0.5000
+
+Risk R (mean squared pose error, whole trajectories) | particles 200 | repeats 3
+
+== right model on right (test) [in-distribution]: 800 trajectories
+  filter                                                    R (pose)       se   x (m^2)  theta (rad^2)  R - R_nominal
+  nominal DPF                                                 0.0082   0.0001    0.0047         0.0034        +0.0000
+  corrected DPF beta=0.5                                      0.0149   0.0005    0.0086         0.0064        +0.0067
+  corrected DPF no_zx (beta=0.5)                              0.0114   0.0002    0.0065         0.0049        +0.0032
+  corrected DPF no_zy (beta=0.5)                              0.0046   0.0002    0.0029         0.0017        -0.0035
+  corrected DPF no_rates (beta=0.5)                           0.0087   0.0003    0.0057         0.0029        +0.0005
+  PF baseline                                                 0.0008   0.0004    0.0001         0.0007        -0.0074
+  Latent-KalmanNet                                            0.0013   0.0000    0.0002         0.0011        -0.0069
+
+== right model on left (test) [shifted]: 800 trajectories
+  filter                                                    R (pose)       se   x (m^2)  theta (rad^2)  R - R_nominal
+  nominal DPF                                                 1.0866   0.0238    0.7485         0.3381        +0.0000
+  corrected DPF beta=0.5                                      0.3347   0.0108    0.1713         0.1634        -0.7520
+  corrected DPF no_zx (beta=0.5)                              0.5396   0.0126    0.3642         0.1754        -0.5470
+  corrected DPF no_zy (beta=0.5)                              2.1785   0.0280    1.4328         0.7457        +1.0919

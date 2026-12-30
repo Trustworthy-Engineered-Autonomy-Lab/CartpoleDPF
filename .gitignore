@@ -1,4 +1,4 @@
-output/
+*.mp4
 *.zip
 trajectory_data_cartpole_left/
 trajectory_data_cartpole_right/
@@ -10,3 +10,5 @@ decoder_eval/
 likelihood_results_new/
 state_coverage/
 logs/
+*.npz
+*.pt

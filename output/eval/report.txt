@@ -1,0 +1,35 @@
+evaluate.py  2026-11-11 17:06:38
+  evaluate.py --split splits/split_cartpole_right_decoupled_blur.json --checkpoint output/checkpoints/best_model_right.pt --coverage output/checkpoints/coverage_right.pt --ood-split splits/split_cartpole_left_decoupled_blur.json --ablations no_zx no_zy no_rates --betas 0.9 --max-files 400
+[right] loaded coverage model from output/checkpoints/coverage_right.pt
+[right] ID support: 69/576 (x, theta) cells hold >= 0.0001 of 800000 training poses
+
+Label counts and empirical rates under the right coverage model (fit / held out: from coverage_fit)
+  data                        n   n(Zx=1)   n(Zy=1)  n(Zx=1,Zy=1)  n(Zx=0,Zy=1)    alpha     beta
+  fit                    640000      6128      6425           168          6257   0.0099   0.0274
+  held out               160000      1600      1600            42          1558   0.0098   0.0262
+  shifted policy         100000     39440     33265         33260             5   0.0001   0.8433
+  filter uses alpha_hat = 0.0098, beta = 0.9
+
+Risk R (mean squared pose error, whole trajectories) on SHIFTED-policy data | particles 200 | repeats 3
+  ID / OOD: time steps whose ground-truth pose was / was not visited in the evaluated model's training set
+
+== right model on shifted policy: 400 trajectories, 100000 time steps -- ID 35577 (35.6%), OOD 64423
+  filter                                                   R ID      se    R OOD      se    R all      se    x all    θ all     ΔR ID    ΔR OOD
+  nominal DPF                                            0.0186  0.0040   1.6226  0.0534   1.0519  0.0349   0.7354   0.3165   +0.0000   +0.0000
+  corrected DPF beta=0.9                                 0.0416  0.0090   0.5012  0.0212   0.3376  0.0159   0.2013   0.1363   +0.0230   -1.1214
+  corrected DPF no_zx (beta=0.9)                         0.0408  0.0076   0.9308  0.0302   0.6141  0.0218   0.4541   0.1600   +0.0222   -0.6918
+  corrected DPF no_zy (beta=0.9)                         0.0070  0.0008   3.1226  0.0566   2.0142  0.0355   1.2731   0.7411   -0.0116   +1.5000
+  corrected DPF no_rates (beta=0.9)                      0.0435  0.0082   0.9355  0.0313   0.6182  0.0226   0.4554   0.1628   +0.0249   -0.6871
+
+Summary: R (pose) ± se on the shifted-policy data   [model policy on evaluated policy]
+                                                                          right on shifted                     
+  filter                                                               ID                OOD                all
+  nominal DPF                                             0.0186 ± 0.0040    1.6226 ± 0.0534    1.0519 ± 0.0349
+  corrected DPF beta=0.9                                  0.0416 ± 0.0090    0.5012 ± 0.0212    0.3376 ± 0.0159
+  corrected DPF no_zx (beta=0.9)                          0.0408 ± 0.0076    0.9308 ± 0.0302    0.6141 ± 0.0218
+  corrected DPF no_zy (beta=0.9)                          0.0070 ± 0.0008    3.1226 ± 0.0566    2.0142 ± 0.0355
+  corrected DPF no_rates (beta=0.9)                       0.0435 ± 0.0082    0.9355 ± 0.0313    0.6182 ± 0.0226
+
+Constraint of Problem 1: R_ID(F) <= R_ID(F_theta) + eps -> read 'ΔR ID' (R_id_minus_nominal): the change on the time steps whose states were visited in training.
+
+Saved report.txt, results.csv, results.json to /blue/iruchkin/vsaravanan/new_project/cartpole/output/eval

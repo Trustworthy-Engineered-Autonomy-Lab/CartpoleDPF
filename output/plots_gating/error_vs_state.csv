@@ -1,0 +1,577 @@
+filter,bin_by,bin_center,mean_sq_error,ci_low,ci_high,frames
+Original right DPF,gt_x,-2.3000,nan,nan,nan,0
+Original right DPF,gt_x,-2.1000,nan,nan,nan,0
+Original right DPF,gt_x,-1.9000,nan,nan,nan,0
+Original right DPF,gt_x,-1.7000,1.67275,1.34909,2.0268,145
+Original right DPF,gt_x,-1.5000,1.76059,1.68861,1.83156,5068
+Original right DPF,gt_x,-1.3000,2.4243,2.27099,2.58789,5937
+Original right DPF,gt_x,-1.1000,2.9664,2.79396,3.12286,8553
+Original right DPF,gt_x,-0.9000,2.98189,2.77196,3.19378,5725
+Original right DPF,gt_x,-0.7000,1.64743,1.5402,1.75258,6303
+Original right DPF,gt_x,-0.5000,0.036668,0.0347517,0.0386036,7931
+Original right DPF,gt_x,-0.3000,0.0184785,0.017807,0.0191697,9908
+Original right DPF,gt_x,-0.1000,0.00438399,0.00423227,0.00453008,13286
+Original right DPF,gt_x,0.1000,0.000140788,0.000131315,0.000150642,12344
+Original right DPF,gt_x,0.3000,0.000185615,0.00017442,0.000196206,13695
+Original right DPF,gt_x,0.5000,0.000410119,0.000391279,0.000429132,9642
+Original right DPF,gt_x,0.7000,0.000455245,0.000401238,0.000513575,1368
+Original right DPF,gt_x,0.9000,0.000304977,0.000235458,0.000382067,95
+Original right DPF,gt_x,1.1000,nan,nan,nan,0
+Original right DPF,gt_x,1.3000,nan,nan,nan,0
+Original right DPF,gt_x,1.5000,nan,nan,nan,0
+Original right DPF,gt_x,1.7000,nan,nan,nan,0
+Original right DPF,gt_x,1.9000,nan,nan,nan,0
+Original right DPF,gt_x,2.1000,nan,nan,nan,0
+Original right DPF,gt_x,2.3000,nan,nan,nan,0
+Corrected right DPF,gt_x,-2.3000,nan,nan,nan,0
+Corrected right DPF,gt_x,-2.1000,nan,nan,nan,0
+Corrected right DPF,gt_x,-1.9000,nan,nan,nan,0
+Corrected right DPF,gt_x,-1.7000,0.84761,0.451354,1.33571,145
+Corrected right DPF,gt_x,-1.5000,0.744319,0.669997,0.820328,5068
+Corrected right DPF,gt_x,-1.3000,0.61429,0.548103,0.682473,5937
+Corrected right DPF,gt_x,-1.1000,0.501332,0.450867,0.556587,8553
+Corrected right DPF,gt_x,-0.9000,0.483031,0.421126,0.55166,5725
+Corrected right DPF,gt_x,-0.7000,0.400133,0.332015,0.4789,6303
+Corrected right DPF,gt_x,-0.5000,0.0199704,0.0183704,0.0215905,7931
+Corrected right DPF,gt_x,-0.3000,0.010858,0.0100475,0.0117335,9908
+Corrected right DPF,gt_x,-0.1000,0.00397279,0.0038085,0.00415511,13286
+Corrected right DPF,gt_x,0.1000,0.000137664,0.0001287,0.000147233,12344
+Corrected right DPF,gt_x,0.3000,0.000186224,0.000176431,0.000197089,13695
+Corrected right DPF,gt_x,0.5000,0.000414815,0.000395277,0.000434988,9642
+Corrected right DPF,gt_x,0.7000,0.000455021,0.000407658,0.000502803,1368
+Corrected right DPF,gt_x,0.9000,0.000327641,0.000270775,0.000383074,95
+Corrected right DPF,gt_x,1.1000,nan,nan,nan,0
+Corrected right DPF,gt_x,1.3000,nan,nan,nan,0
+Corrected right DPF,gt_x,1.5000,nan,nan,nan,0
+Corrected right DPF,gt_x,1.7000,nan,nan,nan,0
+Corrected right DPF,gt_x,1.9000,nan,nan,nan,0
+Corrected right DPF,gt_x,2.1000,nan,nan,nan,0
+Corrected right DPF,gt_x,2.3000,nan,nan,nan,0
+Gated right DPF (OOD off),gt_x,-2.3000,nan,nan,nan,0
+Gated right DPF (OOD off),gt_x,-2.1000,nan,nan,nan,0
+Gated right DPF (OOD off),gt_x,-1.9000,nan,nan,nan,0
+Gated right DPF (OOD off),gt_x,-1.7000,1.4331,1.14804,1.72424,145
+Gated right DPF (OOD off),gt_x,-1.5000,1.31581,1.25817,1.37223,5068
+Gated right DPF (OOD off),gt_x,-1.3000,1.60669,1.50663,1.71179,5937
+Gated right DPF (OOD off),gt_x,-1.1000,2.2637,2.15201,2.37686,8553
+Gated right DPF (OOD off),gt_x,-0.9000,2.58828,2.41991,2.78746,5725
+Gated right DPF (OOD off),gt_x,-0.7000,1.82393,1.73338,1.91726,6303
+Gated right DPF (OOD off),gt_x,-0.5000,0.0345987,0.032789,0.0364881,7931
+Gated right DPF (OOD off),gt_x,-0.3000,0.016781,0.0161407,0.0174694,9908
+Gated right DPF (OOD off),gt_x,-0.1000,0.00432035,0.00417748,0.00448521,13286
+Gated right DPF (OOD off),gt_x,0.1000,0.000143382,0.000133445,0.000154012,12344
+Gated right DPF (OOD off),gt_x,0.3000,0.000186906,0.000175532,0.000198835,13695
+Gated right DPF (OOD off),gt_x,0.5000,0.000411998,0.00039254,0.000433114,9642
+Gated right DPF (OOD off),gt_x,0.7000,0.000463634,0.000421323,0.000514856,1368
+Gated right DPF (OOD off),gt_x,0.9000,0.000281095,0.000236397,0.000361641,95
+Gated right DPF (OOD off),gt_x,1.1000,nan,nan,nan,0
+Gated right DPF (OOD off),gt_x,1.3000,nan,nan,nan,0
+Gated right DPF (OOD off),gt_x,1.5000,nan,nan,nan,0
+Gated right DPF (OOD off),gt_x,1.7000,nan,nan,nan,0
+Gated right DPF (OOD off),gt_x,1.9000,nan,nan,nan,0
+Gated right DPF (OOD off),gt_x,2.1000,nan,nan,nan,0
+Gated right DPF (OOD off),gt_x,2.3000,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_x,-2.3000,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_x,-2.1000,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_x,-1.9000,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_x,-1.7000,1.23625,0.904045,1.63189,145
+"Corrected right DPF, no_zx",gt_x,-1.5000,1.11834,1.06981,1.1728,5068
+"Corrected right DPF, no_zx",gt_x,-1.3000,1.23642,1.15718,1.32812,5937
+"Corrected right DPF, no_zx",gt_x,-1.1000,1.56217,1.47714,1.6553,8553
+"Corrected right DPF, no_zx",gt_x,-0.9000,1.5845,1.46758,1.71973,5725
+"Corrected right DPF, no_zx",gt_x,-0.7000,1.05732,0.991048,1.13575,6303
+"Corrected right DPF, no_zx",gt_x,-0.5000,0.0265738,0.0252346,0.0281677,7931
+"Corrected right DPF, no_zx",gt_x,-0.3000,0.0126033,0.0120522,0.0132126,9908
+"Corrected right DPF, no_zx",gt_x,-0.1000,0.0040506,0.0039065,0.00420812,13286
+"Corrected right DPF, no_zx",gt_x,0.1000,0.000140661,0.000130786,0.000149821,12344
+"Corrected right DPF, no_zx",gt_x,0.3000,0.000186772,0.00017664,0.000198114,13695
+"Corrected right DPF, no_zx",gt_x,0.5000,0.000414868,0.000395425,0.000436415,9642
+"Corrected right DPF, no_zx",gt_x,0.7000,0.000455278,0.000407224,0.000512554,1368
+"Corrected right DPF, no_zx",gt_x,0.9000,0.000307671,0.000239561,0.000377168,95
+"Corrected right DPF, no_zx",gt_x,1.1000,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_x,1.3000,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_x,1.5000,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_x,1.7000,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_x,1.9000,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_x,2.1000,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_x,2.3000,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_x,-2.3000,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_x,-2.1000,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_x,-1.9000,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_x,-1.7000,4.64101,3.75684,5.75476,145
+"Corrected right DPF, no_zy",gt_x,-1.5000,3.82836,3.64561,4.01492,5068
+"Corrected right DPF, no_zy",gt_x,-1.3000,4.33003,4.1552,4.49875,5937
+"Corrected right DPF, no_zy",gt_x,-1.1000,5.1379,5.04556,5.22517,8553
+"Corrected right DPF, no_zy",gt_x,-0.9000,4.65635,4.61368,4.70057,5725
+"Corrected right DPF, no_zy",gt_x,-0.7000,0.838699,0.78696,0.896611,6303
+"Corrected right DPF, no_zy",gt_x,-0.5000,0.0540739,0.0516989,0.0564396,7931
+"Corrected right DPF, no_zy",gt_x,-0.3000,0.0192626,0.0185711,0.0199795,9908
+"Corrected right DPF, no_zy",gt_x,-0.1000,0.0043551,0.00420209,0.00450917,13286
+"Corrected right DPF, no_zy",gt_x,0.1000,0.000138564,0.000129809,0.000148441,12344
+"Corrected right DPF, no_zy",gt_x,0.3000,0.000187689,0.000175904,0.000199063,13695
+"Corrected right DPF, no_zy",gt_x,0.5000,0.000412129,0.000394129,0.000432831,9642
+"Corrected right DPF, no_zy",gt_x,0.7000,0.000447955,0.000397312,0.000499494,1368
+"Corrected right DPF, no_zy",gt_x,0.9000,0.000332594,0.000252326,0.000398982,95
+"Corrected right DPF, no_zy",gt_x,1.1000,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_x,1.3000,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_x,1.5000,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_x,1.7000,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_x,1.9000,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_x,2.1000,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_x,2.3000,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_x,-2.3000,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_x,-2.1000,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_x,-1.9000,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_x,-1.7000,1.30981,0.99212,1.72346,145
+"Corrected right DPF, no_rates",gt_x,-1.5000,1.11109,1.0677,1.16029,5068
+"Corrected right DPF, no_rates",gt_x,-1.3000,1.23222,1.15673,1.32949,5937
+"Corrected right DPF, no_rates",gt_x,-1.1000,1.52962,1.45647,1.6077,8553
+"Corrected right DPF, no_rates",gt_x,-0.9000,1.5302,1.43166,1.6403,5725
+"Corrected right DPF, no_rates",gt_x,-0.7000,1.07055,1.00773,1.13841,6303
+"Corrected right DPF, no_rates",gt_x,-0.5000,0.0280871,0.0263516,0.0300875,7931
+"Corrected right DPF, no_rates",gt_x,-0.3000,0.0125238,0.0119652,0.0131765,9908
+"Corrected right DPF, no_rates",gt_x,-0.1000,0.00401633,0.0038812,0.00416987,13286
+"Corrected right DPF, no_rates",gt_x,0.1000,0.00013414,0.000124805,0.000143009,12344
+"Corrected right DPF, no_rates",gt_x,0.3000,0.000186384,0.000175896,0.000197615,13695
+"Corrected right DPF, no_rates",gt_x,0.5000,0.000413477,0.000394463,0.000434025,9642
+"Corrected right DPF, no_rates",gt_x,0.7000,0.000436609,0.000397536,0.000479712,1368
+"Corrected right DPF, no_rates",gt_x,0.9000,0.000285762,0.000230313,0.000344959,95
+"Corrected right DPF, no_rates",gt_x,1.1000,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_x,1.3000,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_x,1.5000,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_x,1.7000,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_x,1.9000,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_x,2.1000,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_x,2.3000,nan,nan,nan,0
+PF baseline (right),gt_x,-2.3000,nan,nan,nan,0
+PF baseline (right),gt_x,-2.1000,nan,nan,nan,0
+PF baseline (right),gt_x,-1.9000,nan,nan,nan,0
+PF baseline (right),gt_x,-1.7000,6.07876,5.93626,6.19671,145
+PF baseline (right),gt_x,-1.5000,4.93608,4.88689,4.98188,5068
+PF baseline (right),gt_x,-1.3000,3.74243,3.68229,3.80256,5937
+PF baseline (right),gt_x,-1.1000,2.65432,2.58512,2.72303,8553
+PF baseline (right),gt_x,-0.9000,1.43394,1.35829,1.50929,5725
+PF baseline (right),gt_x,-0.7000,0.51759,0.476465,0.563868,6303
+PF baseline (right),gt_x,-0.5000,0.119079,0.103361,0.136977,7931
+PF baseline (right),gt_x,-0.3000,0.0939255,0.0819951,0.107035,9908
+PF baseline (right),gt_x,-0.1000,0.0959418,0.0854826,0.1076,13286
+PF baseline (right),gt_x,0.1000,0.165751,0.15288,0.179645,12344
+PF baseline (right),gt_x,0.3000,0.215636,0.200581,0.233096,13695
+PF baseline (right),gt_x,0.5000,0.243386,0.224658,0.263352,9642
+PF baseline (right),gt_x,0.7000,0.216518,0.176895,0.253965,1368
+PF baseline (right),gt_x,0.9000,0.0919251,0.026053,0.175745,95
+PF baseline (right),gt_x,1.1000,nan,nan,nan,0
+PF baseline (right),gt_x,1.3000,nan,nan,nan,0
+PF baseline (right),gt_x,1.5000,nan,nan,nan,0
+PF baseline (right),gt_x,1.7000,nan,nan,nan,0
+PF baseline (right),gt_x,1.9000,nan,nan,nan,0
+PF baseline (right),gt_x,2.1000,nan,nan,nan,0
+PF baseline (right),gt_x,2.3000,nan,nan,nan,0
+Latent-KalmanNet (right),gt_x,-2.3000,nan,nan,nan,0
+Latent-KalmanNet (right),gt_x,-2.1000,nan,nan,nan,0
+Latent-KalmanNet (right),gt_x,-1.9000,nan,nan,nan,0
+Latent-KalmanNet (right),gt_x,-1.7000,4.6519,4.59955,4.70152,145
+Latent-KalmanNet (right),gt_x,-1.5000,3.68149,3.65619,3.7075,5068
+Latent-KalmanNet (right),gt_x,-1.3000,2.43578,2.42203,2.44835,5937
+Latent-KalmanNet (right),gt_x,-1.1000,1.17394,1.16085,1.18818,8553
+Latent-KalmanNet (right),gt_x,-0.9000,0.289441,0.28265,0.296531,5725
+Latent-KalmanNet (right),gt_x,-0.7000,0.0204078,0.0196938,0.0211387,6303
+Latent-KalmanNet (right),gt_x,-0.5000,0.0125089,0.0116473,0.0133796,7931
+Latent-KalmanNet (right),gt_x,-0.3000,0.00281271,0.00248336,0.00316771,9908
+Latent-KalmanNet (right),gt_x,-0.1000,0.000374154,0.000347785,0.000401181,13286
+Latent-KalmanNet (right),gt_x,0.1000,0.000533095,0.000501687,0.000564816,12344
+Latent-KalmanNet (right),gt_x,0.3000,0.000584109,0.000521314,0.000647164,13695
+Latent-KalmanNet (right),gt_x,0.5000,0.00111819,0.000992872,0.00123919,9642
+Latent-KalmanNet (right),gt_x,0.7000,0.00190595,0.00168934,0.00212723,1368
+Latent-KalmanNet (right),gt_x,0.9000,0.000511947,0.000207957,0.000747375,95
+Latent-KalmanNet (right),gt_x,1.1000,nan,nan,nan,0
+Latent-KalmanNet (right),gt_x,1.3000,nan,nan,nan,0
+Latent-KalmanNet (right),gt_x,1.5000,nan,nan,nan,0
+Latent-KalmanNet (right),gt_x,1.7000,nan,nan,nan,0
+Latent-KalmanNet (right),gt_x,1.9000,nan,nan,nan,0
+Latent-KalmanNet (right),gt_x,2.1000,nan,nan,nan,0
+Latent-KalmanNet (right),gt_x,2.3000,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-2.3000,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-2.1000,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-1.9000,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-1.7000,4.32642,4.26944,4.37351,145
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-1.5000,3.19816,3.16051,3.23852,5068
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-1.3000,2.82545,2.78854,2.86561,5937
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-1.1000,1.89193,1.85715,1.92425,8553
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-0.9000,0.254373,0.225132,0.284324,5725
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-0.7000,0.0102662,0.00977974,0.0107823,6303
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-0.5000,0.0243332,0.0221618,0.0267465,7931
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-0.3000,0.0141477,0.0122437,0.0160533,9908
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,-0.1000,0.00521072,0.00460254,0.00580636,13286
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,0.1000,0.00395372,0.00362688,0.00431869,12344
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,0.3000,0.00295524,0.00276649,0.0031591,13695
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,0.5000,0.00236081,0.00222487,0.0024941,9642
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,0.7000,0.00236198,0.00206191,0.00267864,1368
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,0.9000,0.00324041,0.00246307,0.00435414,95
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,1.1000,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,1.3000,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,1.5000,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,1.7000,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,1.9000,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,2.1000,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_x,2.3000,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-2.3000,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-2.1000,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-1.9000,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-1.7000,0.0165589,0.0132258,0.0203383,145
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-1.5000,0.00274142,0.00245659,0.00304708,5068
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-1.3000,0.00186362,0.00165084,0.00207734,5937
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-1.1000,0.00109236,0.00105343,0.00113218,8553
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-0.9000,0.000707965,0.000638035,0.000782518,5725
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-0.7000,0.000144506,0.00013657,0.000152882,6303
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-0.5000,0.000160429,0.000153682,0.00016702,7931
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-0.3000,0.000544702,0.000518249,0.000572712,9908
+"Latent-KalmanNet (left, trained on this policy)",gt_x,-0.1000,0.000766754,0.000746562,0.000787465,13286
+"Latent-KalmanNet (left, trained on this policy)",gt_x,0.1000,0.000861408,0.000831137,0.00089143,12344
+"Latent-KalmanNet (left, trained on this policy)",gt_x,0.3000,0.00109512,0.00106144,0.001134,13695
+"Latent-KalmanNet (left, trained on this policy)",gt_x,0.5000,0.000986108,0.000906475,0.00106973,9642
+"Latent-KalmanNet (left, trained on this policy)",gt_x,0.7000,0.000428953,0.000269253,0.000606299,1368
+"Latent-KalmanNet (left, trained on this policy)",gt_x,0.9000,0.0112764,0.00720772,0.0145447,95
+"Latent-KalmanNet (left, trained on this policy)",gt_x,1.1000,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_x,1.3000,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_x,1.5000,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_x,1.7000,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_x,1.9000,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_x,2.1000,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_x,2.3000,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-2.3000,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-2.1000,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-1.9000,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-1.7000,0.0175385,0.0142214,0.021635,145
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-1.5000,0.00279663,0.00253198,0.00307731,5068
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-1.3000,0.00192754,0.00170405,0.00215198,5937
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-1.1000,0.0010655,0.00102831,0.00110278,8553
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-0.9000,0.000701225,0.000627323,0.000771825,5725
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-0.7000,0.000135966,0.00012783,0.000144652,6303
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-0.5000,0.000161478,0.000154132,0.000168923,7931
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-0.3000,0.000616281,0.000587958,0.000642424,9908
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,-0.1000,0.000782402,0.000762512,0.00080235,13286
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,0.1000,0.00085598,0.000828444,0.000882756,12344
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,0.3000,0.00109404,0.0010596,0.00112937,13695
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,0.5000,0.000986002,0.000907108,0.00106779,9642
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,0.7000,0.000428652,0.000275691,0.000595049,1368
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,0.9000,0.0111953,0.00771344,0.014416,95
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,1.1000,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,1.3000,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,1.5000,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,1.7000,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,1.9000,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,2.1000,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_x,2.3000,nan,nan,nan,0
+left DPF (trained on this policy),gt_x,-2.3000,nan,nan,nan,0
+left DPF (trained on this policy),gt_x,-2.1000,nan,nan,nan,0
+left DPF (trained on this policy),gt_x,-1.9000,nan,nan,nan,0
+left DPF (trained on this policy),gt_x,-1.7000,0.0124297,0.00824988,0.0174342,145
+left DPF (trained on this policy),gt_x,-1.5000,0.0133521,0.0120449,0.0149121,5068
+left DPF (trained on this policy),gt_x,-1.3000,0.00711319,0.00632962,0.00796273,5937
+left DPF (trained on this policy),gt_x,-1.1000,0.00261022,0.00232387,0.00292797,8553
+left DPF (trained on this policy),gt_x,-0.9000,0.00233593,0.00206658,0.00262369,5725
+left DPF (trained on this policy),gt_x,-0.7000,0.00137207,0.00121614,0.0015442,6303
+left DPF (trained on this policy),gt_x,-0.5000,0.000794582,0.000720493,0.000876622,7931
+left DPF (trained on this policy),gt_x,-0.3000,0.000386468,0.000348688,0.00042929,9908
+left DPF (trained on this policy),gt_x,-0.1000,0.000549383,0.000526409,0.000576621,13286
+left DPF (trained on this policy),gt_x,0.1000,0.000655173,0.000596245,0.000716633,12344
+left DPF (trained on this policy),gt_x,0.3000,5.37265e-05,4.79279e-05,6.0038e-05,13695
+left DPF (trained on this policy),gt_x,0.5000,7.02695e-05,6.38187e-05,7.61491e-05,9642
+left DPF (trained on this policy),gt_x,0.7000,0.000510163,0.000335612,0.000710879,1368
+left DPF (trained on this policy),gt_x,0.9000,0.00667608,0.00384264,0.00970118,95
+left DPF (trained on this policy),gt_x,1.1000,nan,nan,nan,0
+left DPF (trained on this policy),gt_x,1.3000,nan,nan,nan,0
+left DPF (trained on this policy),gt_x,1.5000,nan,nan,nan,0
+left DPF (trained on this policy),gt_x,1.7000,nan,nan,nan,0
+left DPF (trained on this policy),gt_x,1.9000,nan,nan,nan,0
+left DPF (trained on this policy),gt_x,2.1000,nan,nan,nan,0
+left DPF (trained on this policy),gt_x,2.3000,nan,nan,nan,0
+Original right DPF,gt_theta,-3.0107,0.331258,0.259761,0.407406,1511
+Original right DPF,gt_theta,-2.7489,1.66612,1.3725,1.9849,722
+Original right DPF,gt_theta,-2.4871,2.51573,2.13195,2.94281,701
+Original right DPF,gt_theta,-2.2253,2.53797,2.12269,2.93973,655
+Original right DPF,gt_theta,-1.9635,2.08365,1.7479,2.42411,754
+Original right DPF,gt_theta,-1.7017,1.6735,1.39999,1.93834,834
+Original right DPF,gt_theta,-1.4399,1.4007,1.16568,1.63155,925
+Original right DPF,gt_theta,-1.1781,1.10175,0.915548,1.28938,1076
+Original right DPF,gt_theta,-0.9163,0.946376,0.778064,1.11398,1167
+Original right DPF,gt_theta,-0.6545,0.909716,0.757214,1.06663,1388
+Original right DPF,gt_theta,-0.3927,1.07525,0.90625,1.26224,3031
+Original right DPF,gt_theta,-0.1309,0.261393,0.22774,0.293479,57986
+Original right DPF,gt_theta,0.1309,0.0396519,0.0170657,0.0644094,11506
+Original right DPF,gt_theta,0.3927,nan,nan,nan,0
+Original right DPF,gt_theta,0.6545,nan,nan,nan,0
+Original right DPF,gt_theta,0.9163,nan,nan,nan,0
+Original right DPF,gt_theta,1.1781,nan,nan,nan,0
+Original right DPF,gt_theta,1.4399,nan,nan,nan,0
+Original right DPF,gt_theta,1.7017,nan,nan,nan,0
+Original right DPF,gt_theta,1.9635,0.0437284,0.0396627,0.0482425,3047
+Original right DPF,gt_theta,2.2253,0.0464428,0.0429024,0.0501472,4845
+Original right DPF,gt_theta,2.4871,0.0650381,0.0619863,0.0684615,2840
+Original right DPF,gt_theta,2.7489,0.0639883,0.0553601,0.0757878,2702
+Original right DPF,gt_theta,3.0107,0.0431326,0.0323717,0.0552383,4310
+Corrected right DPF,gt_theta,-3.0107,0.0631952,0.052906,0.0755461,1511
+Corrected right DPF,gt_theta,-2.7489,0.14626,0.123788,0.170457,722
+Corrected right DPF,gt_theta,-2.4871,0.159457,0.13658,0.185835,701
+Corrected right DPF,gt_theta,-2.2253,0.190841,0.157204,0.22467,655
+Corrected right DPF,gt_theta,-1.9635,0.185665,0.149416,0.229133,754
+Corrected right DPF,gt_theta,-1.7017,0.212702,0.151432,0.291875,834
+Corrected right DPF,gt_theta,-1.4399,0.206683,0.142121,0.290596,925
+Corrected right DPF,gt_theta,-1.1781,0.199202,0.132539,0.289239,1076
+Corrected right DPF,gt_theta,-0.9163,0.171331,0.113271,0.252591,1167
+Corrected right DPF,gt_theta,-0.6545,0.185136,0.12574,0.262546,1388
+Corrected right DPF,gt_theta,-0.3927,0.24911,0.209718,0.302811,3031
+Corrected right DPF,gt_theta,-0.1309,0.159589,0.135966,0.185906,57986
+Corrected right DPF,gt_theta,0.1309,0.0639637,0.0312744,0.104845,11506
+Corrected right DPF,gt_theta,0.3927,nan,nan,nan,0
+Corrected right DPF,gt_theta,0.6545,nan,nan,nan,0
+Corrected right DPF,gt_theta,0.9163,nan,nan,nan,0
+Corrected right DPF,gt_theta,1.1781,nan,nan,nan,0
+Corrected right DPF,gt_theta,1.4399,nan,nan,nan,0
+Corrected right DPF,gt_theta,1.7017,nan,nan,nan,0
+Corrected right DPF,gt_theta,1.9635,0.0209963,0.0180227,0.0243522,3047
+Corrected right DPF,gt_theta,2.2253,0.0226063,0.0197115,0.0259209,4845
+Corrected right DPF,gt_theta,2.4871,0.0335863,0.0303054,0.0374748,2840
+Corrected right DPF,gt_theta,2.7489,0.0353641,0.0314521,0.0399943,2702
+Corrected right DPF,gt_theta,3.0107,0.0280721,0.0253242,0.030943,4310
+Gated right DPF (OOD off),gt_theta,-3.0107,0.0128917,0.0110934,0.01477,1511
+Gated right DPF (OOD off),gt_theta,-2.7489,0.0245791,0.0209296,0.0282768,722
+Gated right DPF (OOD off),gt_theta,-2.4871,0.0309457,0.0261435,0.0364618,701
+Gated right DPF (OOD off),gt_theta,-2.2253,0.0393995,0.0332674,0.045847,655
+Gated right DPF (OOD off),gt_theta,-1.9635,0.0399784,0.0339042,0.0461046,754
+Gated right DPF (OOD off),gt_theta,-1.7017,0.0428058,0.0368456,0.0486514,834
+Gated right DPF (OOD off),gt_theta,-1.4399,0.0422141,0.0369722,0.047565,925
+Gated right DPF (OOD off),gt_theta,-1.1781,0.0530465,0.0471886,0.0589365,1076
+Gated right DPF (OOD off),gt_theta,-0.9163,0.0698468,0.0633925,0.0762624,1167
+Gated right DPF (OOD off),gt_theta,-0.6545,0.109892,0.10198,0.117996,1388
+Gated right DPF (OOD off),gt_theta,-0.3927,0.244394,0.230847,0.258427,3031
+Gated right DPF (OOD off),gt_theta,-0.1309,0.236786,0.210035,0.267353,57986
+Gated right DPF (OOD off),gt_theta,0.1309,0.055047,0.0259695,0.0880352,11506
+Gated right DPF (OOD off),gt_theta,0.3927,nan,nan,nan,0
+Gated right DPF (OOD off),gt_theta,0.6545,nan,nan,nan,0
+Gated right DPF (OOD off),gt_theta,0.9163,nan,nan,nan,0
+Gated right DPF (OOD off),gt_theta,1.1781,nan,nan,nan,0
+Gated right DPF (OOD off),gt_theta,1.4399,nan,nan,nan,0
+Gated right DPF (OOD off),gt_theta,1.7017,nan,nan,nan,0
+Gated right DPF (OOD off),gt_theta,1.9635,0.0421165,0.0377815,0.0467261,3047
+Gated right DPF (OOD off),gt_theta,2.2253,0.0461399,0.0419689,0.0506731,4845
+Gated right DPF (OOD off),gt_theta,2.4871,0.0476708,0.044016,0.0514077,2840
+Gated right DPF (OOD off),gt_theta,2.7489,0.0400899,0.0377335,0.0426048,2702
+Gated right DPF (OOD off),gt_theta,3.0107,0.016048,0.0152362,0.0169511,4310
+"Corrected right DPF, no_zx",gt_theta,-3.0107,0.0128876,0.0108479,0.0151121,1511
+"Corrected right DPF, no_zx",gt_theta,-2.7489,0.0287053,0.024203,0.0335138,722
+"Corrected right DPF, no_zx",gt_theta,-2.4871,0.036421,0.0302066,0.042495,701
+"Corrected right DPF, no_zx",gt_theta,-2.2253,0.0430597,0.0367525,0.0498159,655
+"Corrected right DPF, no_zx",gt_theta,-1.9635,0.0398178,0.033705,0.0458754,754
+"Corrected right DPF, no_zx",gt_theta,-1.7017,0.0463665,0.040288,0.0524034,834
+"Corrected right DPF, no_zx",gt_theta,-1.4399,0.0608601,0.0542099,0.0676502,925
+"Corrected right DPF, no_zx",gt_theta,-1.1781,0.0746707,0.0669907,0.0819237,1076
+"Corrected right DPF, no_zx",gt_theta,-0.9163,0.0835092,0.0756799,0.0909761,1167
+"Corrected right DPF, no_zx",gt_theta,-0.6545,0.110261,0.101533,0.118878,1388
+"Corrected right DPF, no_zx",gt_theta,-0.3927,0.223738,0.208714,0.238632,3031
+"Corrected right DPF, no_zx",gt_theta,-0.1309,0.219107,0.191573,0.247454,57986
+"Corrected right DPF, no_zx",gt_theta,0.1309,0.0392477,0.01931,0.0625435,11506
+"Corrected right DPF, no_zx",gt_theta,0.3927,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_theta,0.6545,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_theta,0.9163,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_theta,1.1781,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_theta,1.4399,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_theta,1.7017,nan,nan,nan,0
+"Corrected right DPF, no_zx",gt_theta,1.9635,0.0291008,0.0256571,0.0331216,3047
+"Corrected right DPF, no_zx",gt_theta,2.2253,0.0367602,0.0336545,0.0403108,4845
+"Corrected right DPF, no_zx",gt_theta,2.4871,0.0607984,0.0579454,0.0640677,2840
+"Corrected right DPF, no_zx",gt_theta,2.7489,0.050243,0.0485796,0.0520849,2702
+"Corrected right DPF, no_zx",gt_theta,3.0107,0.0147525,0.0140961,0.015497,4310
+"Corrected right DPF, no_zy",gt_theta,-3.0107,0.151601,0.137295,0.166161,1511
+"Corrected right DPF, no_zy",gt_theta,-2.7489,0.149788,0.135621,0.163753,722
+"Corrected right DPF, no_zy",gt_theta,-2.4871,0.0514269,0.0452428,0.0574241,701
+"Corrected right DPF, no_zy",gt_theta,-2.2253,0.0209403,0.018604,0.0234848,655
+"Corrected right DPF, no_zy",gt_theta,-1.9635,0.0621226,0.0564671,0.0686804,754
+"Corrected right DPF, no_zy",gt_theta,-1.7017,0.201891,0.189999,0.215163,834
+"Corrected right DPF, no_zy",gt_theta,-1.4399,0.486807,0.460888,0.514223,925
+"Corrected right DPF, no_zy",gt_theta,-1.1781,0.954428,0.912186,1.00007,1076
+"Corrected right DPF, no_zy",gt_theta,-0.9163,1.70436,1.62897,1.78857,1167
+"Corrected right DPF, no_zy",gt_theta,-0.6545,2.79548,2.67737,2.92777,1388
+"Corrected right DPF, no_zy",gt_theta,-0.3927,4.47224,4.33478,4.62091,3031
+"Corrected right DPF, no_zy",gt_theta,-0.1309,0.531738,0.497845,0.567555,57986
+"Corrected right DPF, no_zy",gt_theta,0.1309,0.142455,0.0677933,0.221354,11506
+"Corrected right DPF, no_zy",gt_theta,0.3927,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_theta,0.6545,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_theta,0.9163,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_theta,1.1781,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_theta,1.4399,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_theta,1.7017,nan,nan,nan,0
+"Corrected right DPF, no_zy",gt_theta,1.9635,1.80354,1.70096,1.92065,3047
+"Corrected right DPF, no_zy",gt_theta,2.2253,1.36121,1.29482,1.4345,4845
+"Corrected right DPF, no_zy",gt_theta,2.4871,0.746273,0.712444,0.784549,2840
+"Corrected right DPF, no_zy",gt_theta,2.7489,0.345351,0.325975,0.36625,2702
+"Corrected right DPF, no_zy",gt_theta,3.0107,0.111037,0.103231,0.119026,4310
+"Corrected right DPF, no_rates",gt_theta,-3.0107,0.0135081,0.0114017,0.0160794,1511
+"Corrected right DPF, no_rates",gt_theta,-2.7489,0.0295072,0.0252279,0.0353416,722
+"Corrected right DPF, no_rates",gt_theta,-2.4871,0.0364135,0.0310423,0.0429048,701
+"Corrected right DPF, no_rates",gt_theta,-2.2253,0.0419301,0.0362641,0.0490332,655
+"Corrected right DPF, no_rates",gt_theta,-1.9635,0.0393326,0.0337676,0.045923,754
+"Corrected right DPF, no_rates",gt_theta,-1.7017,0.0473227,0.0413886,0.0543794,834
+"Corrected right DPF, no_rates",gt_theta,-1.4399,0.0621622,0.0551843,0.0698894,925
+"Corrected right DPF, no_rates",gt_theta,-1.1781,0.0770383,0.0700386,0.0853137,1076
+"Corrected right DPF, no_rates",gt_theta,-0.9163,0.0872459,0.0791698,0.0962817,1167
+"Corrected right DPF, no_rates",gt_theta,-0.6545,0.114683,0.105515,0.124446,1388
+"Corrected right DPF, no_rates",gt_theta,-0.3927,0.231203,0.216575,0.246912,3031
+"Corrected right DPF, no_rates",gt_theta,-0.1309,0.223558,0.194217,0.253644,57986
+"Corrected right DPF, no_rates",gt_theta,0.1309,0.0495768,0.0249963,0.0792416,11506
+"Corrected right DPF, no_rates",gt_theta,0.3927,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_theta,0.6545,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_theta,0.9163,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_theta,1.1781,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_theta,1.4399,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_theta,1.7017,nan,nan,nan,0
+"Corrected right DPF, no_rates",gt_theta,1.9635,0.0317071,0.0275762,0.0359119,3047
+"Corrected right DPF, no_rates",gt_theta,2.2253,0.0392004,0.0351638,0.0431158,4845
+"Corrected right DPF, no_rates",gt_theta,2.4871,0.0635147,0.0599591,0.0670296,2840
+"Corrected right DPF, no_rates",gt_theta,2.7489,0.0523727,0.0503433,0.0544393,2702
+"Corrected right DPF, no_rates",gt_theta,3.0107,0.0152989,0.0146314,0.0160854,4310
+PF baseline (right),gt_theta,-3.0107,0.518292,0.480493,0.561542,1511
+PF baseline (right),gt_theta,-2.7489,1.57805,1.49993,1.65398,722
+PF baseline (right),gt_theta,-2.4871,2.19214,2.09559,2.28567,701
+PF baseline (right),gt_theta,-2.2253,2.91187,2.78356,3.0315,655
+PF baseline (right),gt_theta,-1.9635,3.591,3.42058,3.74947,754
+PF baseline (right),gt_theta,-1.7017,4.3513,4.15077,4.53967,834
+PF baseline (right),gt_theta,-1.4399,4.94138,4.71549,5.15705,925
+PF baseline (right),gt_theta,-1.1781,5.56633,5.34205,5.7819,1076
+PF baseline (right),gt_theta,-0.9163,5.99483,5.78723,6.17928,1167
+PF baseline (right),gt_theta,-0.6545,6.36934,6.20838,6.53512,1388
+PF baseline (right),gt_theta,-0.3927,6.44798,6.29086,6.61926,3031
+PF baseline (right),gt_theta,-0.1309,2.59351,2.52065,2.67237,57986
+PF baseline (right),gt_theta,0.1309,2.78169,2.6562,2.91083,11506
+PF baseline (right),gt_theta,0.3927,nan,nan,nan,0
+PF baseline (right),gt_theta,0.6545,nan,nan,nan,0
+PF baseline (right),gt_theta,0.9163,nan,nan,nan,0
+PF baseline (right),gt_theta,1.1781,nan,nan,nan,0
+PF baseline (right),gt_theta,1.4399,nan,nan,nan,0
+PF baseline (right),gt_theta,1.7017,nan,nan,nan,0
+PF baseline (right),gt_theta,1.9635,0.588572,0.563874,0.612011,3047
+PF baseline (right),gt_theta,2.2253,0.440538,0.419433,0.462212,4845
+PF baseline (right),gt_theta,2.4871,0.142939,0.126655,0.160206,2840
+PF baseline (right),gt_theta,2.7489,0.128922,0.116465,0.142929,2702
+PF baseline (right),gt_theta,3.0107,0.128074,0.118854,0.138267,4310
+Latent-KalmanNet (right),gt_theta,-3.0107,0.57159,0.538347,0.608399,1511
+Latent-KalmanNet (right),gt_theta,-2.7489,2.20995,2.18126,2.23926,722
+Latent-KalmanNet (right),gt_theta,-2.4871,3.8086,3.77063,3.84659,701
+Latent-KalmanNet (right),gt_theta,-2.2253,5.76551,5.71394,5.81683,655
+Latent-KalmanNet (right),gt_theta,-1.9635,7.83276,7.76806,7.89414,754
+Latent-KalmanNet (right),gt_theta,-1.7017,9.29756,9.25968,9.3303,834
+Latent-KalmanNet (right),gt_theta,-1.4399,8.47909,8.43797,8.52427,925
+Latent-KalmanNet (right),gt_theta,-1.1781,6.63416,6.59108,6.68338,1076
+Latent-KalmanNet (right),gt_theta,-0.9163,6.18513,6.11692,6.25505,1167
+Latent-KalmanNet (right),gt_theta,-0.6545,6.656,6.55315,6.75711,1388
+Latent-KalmanNet (right),gt_theta,-0.3927,5.48801,5.38318,5.59855,3031
+Latent-KalmanNet (right),gt_theta,-0.1309,2.71732,2.70396,2.73232,57986
+Latent-KalmanNet (right),gt_theta,0.1309,2.70048,2.65394,2.74854,11506
+Latent-KalmanNet (right),gt_theta,0.3927,nan,nan,nan,0
+Latent-KalmanNet (right),gt_theta,0.6545,nan,nan,nan,0
+Latent-KalmanNet (right),gt_theta,0.9163,nan,nan,nan,0
+Latent-KalmanNet (right),gt_theta,1.1781,nan,nan,nan,0
+Latent-KalmanNet (right),gt_theta,1.4399,nan,nan,nan,0
+Latent-KalmanNet (right),gt_theta,1.7017,nan,nan,nan,0
+Latent-KalmanNet (right),gt_theta,1.9635,0.0372219,0.0362186,0.0382586,3047
+Latent-KalmanNet (right),gt_theta,2.2253,0.0411628,0.0405268,0.0418494,4845
+Latent-KalmanNet (right),gt_theta,2.4871,0.0348457,0.0341415,0.0355635,2840
+Latent-KalmanNet (right),gt_theta,2.7489,0.0706632,0.0693005,0.0719688,2702
+Latent-KalmanNet (right),gt_theta,3.0107,0.102885,0.100242,0.105489,4310
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-3.0107,0.0393731,0.0360998,0.0431836,1511
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-2.7489,0.109279,0.104207,0.114674,722
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-2.4871,0.134698,0.128157,0.141189,701
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-2.2253,0.150446,0.143175,0.158083,655
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-1.9635,0.146877,0.139506,0.15443,754
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-1.7017,0.144169,0.136078,0.152718,834
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-1.4399,0.118003,0.110432,0.125899,925
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-1.1781,0.116323,0.10831,0.124693,1076
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-0.9163,0.183326,0.173055,0.19326,1167
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-0.6545,0.26504,0.252475,0.277396,1388
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-0.3927,0.185617,0.17369,0.197422,3031
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,-0.1309,2.86926,2.84575,2.89328,57986
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,0.1309,2.8587,2.77154,2.94245,11506
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,0.3927,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,0.6545,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,0.9163,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,1.1781,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,1.4399,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,1.7017,nan,nan,nan,0
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,1.9635,0.0252381,0.0244718,0.026043,3047
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,2.2253,0.0217289,0.0211498,0.0223582,4845
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,2.4871,0.0151669,0.0147054,0.0156315,2840
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,2.7489,0.0188765,0.0182822,0.0194241,2702
+"WoLF-KalmanNet (right, q0.95, c=0.653)",gt_theta,3.0107,0.0146021,0.0142348,0.0149675,4310
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-3.0107,0.105988,0.0989558,0.112824,1511
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-2.7489,0.00745767,0.00684854,0.00809555,722
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-2.4871,0.0114417,0.0108026,0.0121544,701
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-2.2253,0.0202197,0.0191737,0.021292,655
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-1.9635,0.0016946,0.00154843,0.00184513,754
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-1.7017,0.00304742,0.00263299,0.00349586,834
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-1.4399,0.00191773,0.00171438,0.00215165,925
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-1.1781,0.00137144,0.00123367,0.00151101,1076
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-0.9163,0.00405283,0.00357366,0.00456995,1167
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-0.6545,0.013109,0.0121455,0.0141283,1388
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-0.3927,0.00666642,0.00607953,0.00732563,3031
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,-0.1309,0.0017042,0.00159003,0.00183877,57986
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,0.1309,0.00461829,0.00347322,0.00591391,11506
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,0.3927,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,0.6545,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,0.9163,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,1.1781,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,1.4399,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,1.7017,nan,nan,nan,0
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,1.9635,0.0102703,0.00967301,0.0109062,3047
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,2.2253,0.00703148,0.00676162,0.00734058,4845
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,2.4871,0.0166184,0.0160409,0.0172078,2840
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,2.7489,0.0116242,0.0106131,0.0126781,2702
+"Latent-KalmanNet (left, trained on this policy)",gt_theta,3.0107,0.072695,0.0688908,0.0766133,4310
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-3.0107,0.102716,0.0955631,0.109026,1511
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-2.7489,0.0018496,0.00165577,0.00204644,722
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-2.4871,0.00602085,0.00558858,0.00645942,701
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-2.2253,0.0128526,0.0122189,0.013604,655
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-1.9635,0.00181127,0.00166207,0.00197686,754
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-1.7017,0.00229166,0.00198618,0.00262992,834
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-1.4399,0.00172119,0.00153489,0.00192877,925
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-1.1781,0.0013055,0.0011912,0.00143425,1076
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-0.9163,0.00365985,0.00321987,0.0041386,1167
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-0.6545,0.0132298,0.0122436,0.0142345,1388
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-0.3927,0.00644106,0.00591645,0.00699792,3031
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,-0.1309,0.00169232,0.00157251,0.00183336,57986
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,0.1309,0.00457373,0.00338195,0.00599036,11506
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,0.3927,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,0.6545,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,0.9163,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,1.1781,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,1.4399,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,1.7017,nan,nan,nan,0
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,1.9635,0.00626883,0.00580467,0.00676756,3047
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,2.2253,0.00473633,0.00453158,0.00495004,4845
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,2.4871,0.0118577,0.0114588,0.0123149,2840
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,2.7489,0.00713807,0.00647131,0.00789269,2702
+"WoLF-KalmanNet (left, trained on this policy, q0.95, c=0.798)",gt_theta,3.0107,0.0715265,0.067694,0.0752279,4310
+left DPF (trained on this policy),gt_theta,-3.0107,0.00225491,0.00208026,0.00244394,1511
+left DPF (trained on this policy),gt_theta,-2.7489,0.00519732,0.0048191,0.00560794,722
+left DPF (trained on this policy),gt_theta,-2.4871,0.00517562,0.00480352,0.00555317,701
+left DPF (trained on this policy),gt_theta,-2.2253,0.00280481,0.00252984,0.00307267,655
+left DPF (trained on this policy),gt_theta,-1.9635,0.00113367,0.00101357,0.00124072,754
+left DPF (trained on this policy),gt_theta,-1.7017,0.00129116,0.00117262,0.00141048,834
+left DPF (trained on this policy),gt_theta,-1.4399,0.000885198,0.000813591,0.000955969,925
+left DPF (trained on this policy),gt_theta,-1.1781,0.000578731,0.000534822,0.000622026,1076
+left DPF (trained on this policy),gt_theta,-0.9163,0.000260173,0.000235591,0.000285109,1167
+left DPF (trained on this policy),gt_theta,-0.6545,9.65224e-05,8.67276e-05,0.000107256,1388
+left DPF (trained on this policy),gt_theta,-0.3927,0.000119404,0.000106475,0.000133933,3031
+left DPF (trained on this policy),gt_theta,-0.1309,0.000176521,0.000159639,0.00019481,57986
+left DPF (trained on this policy),gt_theta,0.1309,0.000362703,0.000340489,0.000386794,11506
+left DPF (trained on this policy),gt_theta,0.3927,nan,nan,nan,0
+left DPF (trained on this policy),gt_theta,0.6545,nan,nan,nan,0
+left DPF (trained on this policy),gt_theta,0.9163,nan,nan,nan,0
+left DPF (trained on this policy),gt_theta,1.1781,nan,nan,nan,0
+left DPF (trained on this policy),gt_theta,1.4399,nan,nan,nan,0
+left DPF (trained on this policy),gt_theta,1.7017,nan,nan,nan,0
+left DPF (trained on this policy),gt_theta,1.9635,0.0250089,0.0219155,0.0280285,3047
+left DPF (trained on this policy),gt_theta,2.2253,0.0186113,0.0165422,0.0206745,4845
+left DPF (trained on this policy),gt_theta,2.4871,0.0106017,0.0094134,0.011726,2840
+left DPF (trained on this policy),gt_theta,2.7489,0.00320289,0.00281987,0.00358035,2702
+left DPF (trained on this policy),gt_theta,3.0107,0.000928153,0.000866762,0.000990399,4310
